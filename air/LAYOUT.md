@@ -3,6 +3,8 @@
 Board 28.8 x 14.0 x 0.8 mm (corner R 6, 7.3 mm motor hole), for the 34.8 x 16.5 x 8.3 mm pebble in band-mech/AIR_SIZE_STUDY.md.
 
 ## Stack (6 layers)
+![The six copper layers of the Air board](images/copper_layers.png)
+
 F (battery side) / In1 GND plane / In2 signal / In3 signal / In4 signal + GND fill / B (skin side). GND pours on all signal layers, stitching vias.
 All vias are through vias 0.25 pad / 0.15 drill. Via-in-pad under U1, U2, U3: **order epoxy-filled and capped vias** (JLCPCB default on 6 layers).
 

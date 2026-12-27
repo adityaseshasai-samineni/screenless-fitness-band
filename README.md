@@ -45,7 +45,9 @@ Chips without a 3D model (radio module, light-sensor chip, charger and others) s
 
 **Schematic:** [view it on the web page](https://adityaseshasai-samineni.github.io/screenless-fitness-band/#schematics) · [PDF, all pages](standard/schematic.pdf) · [overview](standard/images/schematic/1-overview.png) · [power](standard/images/schematic/2-power.png) · [processor](standard/images/schematic/3-mcu.png) · [optical and ECG](standard/images/schematic/4-optical.png) · [sensors](standard/images/schematic/5-sensors.png) · [memory](standard/images/schematic/6-memory.png) · [LED, motor, reset](standard/images/schematic/7-ui.png)
 
-![Copper layers](standard/images/copper_layers.png)
+**Copper layers** (4, redrawn 27 Dec 2026; [on the web page](https://adityaseshasai-samineni.github.io/screenless-fitness-band/#copper))
+
+![Copper layers of the Standard board](standard/images/copper_layers.png)
 
 **Where the wires go**
 
@@ -73,7 +75,10 @@ More: [board in the case](standard/case-images/view_board_plan.png) · [skin sid
 
 **Schematic:** [view it on the web page](https://adityaseshasai-samineni.github.io/screenless-fitness-band/#schematics) · [PDF, all pages](air/schematic.pdf) · [overview](air/images/schematic/1-overview.png) · [power](air/images/schematic/2-power.png) · [processor](air/images/schematic/3-mcu.png) · [optical and ECG](air/images/schematic/4-optical.png) · [sensors](air/images/schematic/5-sensors.png) · [memory](air/images/schematic/6-memory.png) · [LED, motor](air/images/schematic/7-ui.png)
 
-![Copper layers](air/images/copper_layers.png)
+**Copper layers** (6, redrawn 27 Dec 2026; [on the web page](https://adityaseshasai-samineni.github.io/screenless-fitness-band/#copper))
+
+![Copper layers of the Air board](air/images/copper_layers.png)
+
 ![Wiring map](air/images/wiring_map.png)
 ![Case parts](air/case-images/views.png)
 ![Cuts through the case](air/case-images/sections.png)

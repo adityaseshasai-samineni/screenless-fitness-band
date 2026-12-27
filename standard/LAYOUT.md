@@ -4,6 +4,8 @@
 
 30.8 x 22 mm, **4 layers** (F, In1 = GND plane, In2, B), outline and mechanical constraints unchanged (gen/layout_cfg.py).
 
+![The four copper layers of the Standard board](images/copper_layers.png)
+
 ## Result (saved file, zones refilled)
 - KiCad 10 DRC with schematic parity: 0 violations, 0 unconnected, 0 parity issues. ERC: 0 errors, 0 warnings.
 - Pad-to-net against band.net: 323 pads, 0 missing, 0 mismatched (11 extra board nets are no-connect pads).

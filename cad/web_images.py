@@ -1,4 +1,4 @@
-"""Shrinks the pictures in cad/, and the schematic sheets, for the web page in docs/. Run after render.py, air.py, standard.py and boards.py."""
+"""Shrinks the pictures in cad/, the schematic sheets and the copper layers, for the web page in docs/. Run after render.py, air.py, standard.py and boards.py."""
 import os
 from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__)); O = os.path.join(H, "..", "docs", "img")
@@ -12,6 +12,7 @@ for b in ("air", "standard"):  # the schematics keep their full size and stay ex
     d = os.path.join(H, "..", b, "images", "schematic")
     for n in sorted(os.listdir(d)):
         if n.endswith(".png"): Image.open(os.path.join(d, n)).convert("RGB").save(os.path.join(O, f"schematic-{b}-{n[:-4]}.webp"), lossless=True, method=4)
+    Image.open(os.path.join(H, "..", b, "images", "copper_layers.png")).convert("RGB").save(os.path.join(O, f"copper-{b}.webp"), lossless=True, method=4)
 for f in os.listdir(O):
     if f.endswith("-cut.webp") and f != "air-finished-cut.webp": os.remove(os.path.join(O, f))
 print(sorted(os.listdir(O)))
