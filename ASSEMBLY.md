@@ -7,7 +7,7 @@
 |---|---|---|
 | Wires you solder | 5 (2 battery, 2 motor, 1 finger contact) | 10 (also charge +/−, RESET, 2 skin contacts) |
 | Pads | 1.4 to 2.6 mm | 0.9 to 1.3 mm, under a magnifier |
-| Loading the program | clip-on Tag-Connect cable, no soldering | temporary wires on 0.7 mm pads |
+| Loading the program | Tag-Connect cable **if it seats** (the radio module covers its guide holes), otherwise 4 or 5 thin wires on 0.8 mm pads | temporary wires on 0.7 mm pads |
 | Space inside | 0.35 mm above the parts | fractions of a mm, case may need sanding |
 | Battery | easy to buy | none found that fits yet |
 

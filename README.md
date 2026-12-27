@@ -79,6 +79,6 @@ See [firmware/](firmware/README.md). It builds for both bands but has never run 
 ## Opening the boards
 Use KiCad 10: open `standard/band.kicad_pro` or `air/air.kicad_pro`.
 
-`fab/` in each folder has the Gerber zip, parts list, part positions and a 3D (STEP) board. **Before ordering**, read `LAYOUT.md` in that folder. Order 0.8 mm boards with filled and capped vias, and compare every chip's pin 1 with the factory's preview. The radio module's pad spacing on the standard board is not confirmed.
+`fab/` in each folder has the Gerber zip, parts list, part positions and a 3D (STEP) board. **Before ordering**, read `LAYOUT.md` in that folder. Order 0.8 mm boards with filled and capped vias, and compare every chip's pin 1 with the factory's preview. The standard board's radio module pads were corrected on 27 Dec 2026 to the maker's printed numbers: lay a real module on the full-size [print sheet](standard/module-check/module_check_A4.pdf) before paying for boards. KiCad shows 4 expected warnings for that module's unused pins 33 to 36, which have no pads on purpose.
 
 The notes mention scripts and notes that are not in this repo.

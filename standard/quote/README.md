@@ -1,5 +1,7 @@
 # Factory quote, standard band (27 Dec 2026)
 
+**Radio module pads corrected on 27 Dec 2026** from the numbers printed in the maker's drawing (13.5 mm across the pads, 1.10 mm apart). Still check a real module on `standard/module-check/module_check_A4.pdf` before paying for boards: the drawing gives 5.5 + 16 mm for a 22.3 mm module, so one of its lengths is wrong.
+
 **For a quote only. Nothing here has been sent. Do not place the order yet.**
 
 Send files 1 to 4 and the two pictures. The text to paste is in `5_message.md`.

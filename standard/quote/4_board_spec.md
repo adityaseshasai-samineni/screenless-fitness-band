@@ -9,7 +9,7 @@
 | Copper | 1 oz outside; inside weight as standard, please state it |
 | Finish | ENIG |
 | Smallest track | 0.095 mm (design rule 0.09 mm track and space) |
-| Vias | 320 through vias, all 0.15 mm drill; pads 0.30 mm (311) and 0.25 mm (9) |
+| Vias | 323 through vias, all 0.15 mm drill; pads 0.30 mm (314) and 0.25 mm (9) |
 | **Via-in-pad** | **Yes, under the fine-pitch chips. Vias epoxy-filled and capped (plated over)** |
 | Mask / print | green / white |
 | Impedance control | none |
@@ -20,7 +20,7 @@
 ## Parts that need care
 - **U3** ADPD4101: WLCSP, 33 balls, 0.4 mm pitch, bottom side. X-ray, please.
 - **U2** nPM1300 (QFN-32) and **U6** BMI270 (LGA-14): X-ray, please. U2's large pad needs a windowed paste opening.
-- **U1** radio module: its antenna end **hangs 5.5 mm over the board edge** on purpose. No rail, tab or copper may sit under it. It is the heaviest part.
+- **U1** radio module: its antenna end **hangs 5.5 mm over the board edge** on purpose. Its pins 33 to 36 are unused and have **no pads on the board, on purpose** (vias come up there, under solder mask). No rail, tab or copper may sit under it. It is the heaviest part.
 - **D1, D2, PD1 to PD4** are optical: no coating or wash residue on their faces.
 
 ## Not to be fitted

@@ -1,5 +1,7 @@
 # Version A layout (kicad/band.kicad_pcb), 2026-12-27
 
+**Radio module pads corrected on 27 Dec 2026** from the numbers printed in the maker's drawing (13.5 mm across the pads, 1.10 mm apart). Still check a real module on `standard/module-check/module_check_A4.pdf` before paying for boards: the drawing gives 5.5 + 16 mm for a 22.3 mm module, so one of its lengths is wrong.
+
 30.8 x 22 mm, **4 layers** (F, In1 = GND plane, In2, B), outline and mechanical constraints unchanged (gen/layout_cfg.py).
 
 ## Result (saved file, zones refilled)
@@ -35,7 +37,7 @@ Via pad minimum lowered 0.30 -> 0.25 and annular 0.075 -> 0.05 for the via-in-pa
 - **Via-in-pad under the ADPD4101 and nPM1300 pads needs epoxy-filled, capped vias. On 4 layers JLCPCB charges extra for this** (free by default only on 6+ layers). Get a quote; small vias (0.15 drill) can also carry a surcharge.
 - Power tracks are narrower than in the first routing attempt: VBAT/VSYS/boost mostly 0.2 mm, LED drive and rails 0.15 mm (neck 0.1 near fine parts). Fine for the average currents; for the LED boost pulses check droop on the bench or widen by hand.
 - GND stitching: see the last section; RF and EMC are untested.
-- Footprint uncertainties in ../FOOTPRINTS.md still apply (Holyiot module pitch above all). Diode/TVS pads listed there as approximations are still approximations.
+- Footprint uncertainties in ../FOOTPRINTS.md still apply (check a real Holyiot module above all). Diode/TVS pads listed there as approximations are still approximations.
 - Mechanical fit was not re-run in 3D for the three added 0402s.
 
 ## Firmware
@@ -56,3 +58,11 @@ Schematic changes: ../DESIGN.md note at the top (LED cutoff Q2A/R25/R26, dock re
 - 46 GND vias added (work/stitch.py): 35 beside the photodiode and ECG tracks, 11 elsewhere. GND vias 52 -> 98, all vias 320. Sensor track within 1.2 mm of a GND via: 48 % (was 26 %). GND copper 1136 mm2 (was 1056).
 - DRC with schematic parity 0/0/0, every net one cluster (kicad-air/work/clusters.py), coupling unchanged (6.3 / 26.9 mm). No track or part moved. Backup: kicad/work/bak/band_before_stitch.kicad_pcb.
 - The benefit is not measured. No isolation slot round the TMP117: not tried, because parts sit close round it, and readings are ignored while charging instead.
+
+## Radio module pads corrected, 27 Dec 2026 (night)
+- U1's pads now follow the maker's printed numbers. Pads 33-36 (unused P1.04, P1.06, P0.09, P0.10) are left out, because the ADPD4101's vias come up there. KiCad therefore reports 4 parity warnings "No pad found for pin 33-36": expected.
+- J3 (programming pads) turned 180 degrees and moved 0.1 mm, because an alignment hole sat under pads 4 and 5. Its holes are still covered by the module on the other side, so the TC2030-NL plug may not seat; soldered wires or test pads are the fallback.
+- About 30 nets rerouted. ERC 0; DRC 0 violations, 0 unconnected; every net one cluster; netlist unchanged; case COLLISIONS none. Vias 323 (314 x 0.30, 9 x 0.25). No part except J3 moved, so parts list and placement file are unchanged.
+- Sensor tracks beside digital ones: same layer **4.1 mm** (was 6.3), neighbouring layer **18.0 mm** (was 26.9).
+- 4 vias sit under the module's unused inner pads (38-55), under solder mask, as such vias did before.
+- Scripts: `band-hw/kicad/work/mod/` (place.py, router_f.cpp, loop.sh, fin.sh, widen.py). Backup: `band-hw/kicad/work/bak/pre_module_2026-12-27/`.

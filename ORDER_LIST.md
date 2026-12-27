@@ -1,5 +1,7 @@
 # Order list, both bands (27 Dec 2026)
 
+**Radio module pads corrected on 27 Dec 2026** from the numbers printed in the maker's drawing (13.5 mm across the pads, 1.10 mm apart). Still check a real module on `standard/module-check/module_check_A4.pdf` before paying for boards: the drawing gives 5.5 + 16 mm for a 22.3 mm module, so one of its lengths is wrong.
+
 **Do not order yet: see "Before ordering".** Nothing has been built or tested. Stock was read from the JLCPCB parts search on 27 Dec 2026 unless a line says 22 Dec.
 
 ## Before ordering
@@ -151,7 +153,7 @@ ADPD4101BCBZR7, TMP117AIDRVR and TPS61299DRLR as above, and the **ISP2454-LX-JT*
 ## 3. Parts you add by hand
 | Part | Qty |
 |---|---|
-| Battery, about 40 mAh: **not found** | 1 |
+| Battery: candidate **KP 301020, 45 mAh** (Zbotic, about Rs 79 according to Gemini, not verified: their page blocks automated reading). Ask the seller for the length **with** its protection board (our space is 20 mm, the board often adds 1.5 to 2 mm) and the highest charging current (32 mA needed) | 1 |
 | Coin motor 7 mm, LCM0720A3134F (C2895081, 8,851 in stock) | 1 |
 | 316L rod 1.6 mm (TIG filler rod), 0.8 mm long | 1 |
 | Clear UV resin, black RTV silicone, thermal putty, flexible epoxy, Kapton | some |
@@ -170,3 +172,13 @@ Pogo pins with about 0.9 mm barrel x 3, push button, resettable fuse 100 mA hold
 
 # Tools for both
 Programmer for the chip (standard: a Raspberry Pi Pico as debug probe should do; Air: choose one that supports nRF54L15), Tag-Connect TC2030-NL cable or temporary wires, soldering iron, multimeter, magnifier.
+
+# Indian board makers (their own pages, 27 Dec 2026)
+Neither can make the standard bare board by its published limits. The board needs 0.095 mm track, 0.15 mm drill and 0.25 to 0.30 mm via pads.
+
+| Maker | Smallest track | Smallest drill or via | Good for |
+|---|---|---|---|
+| Lion Circuits | 0.10 mm (paid option) | 0.20 mm drill | assembly: both sides, X-ray, no minimum, accepts your parts |
+| PCB Power | 0.09 mm (0.5 oz copper) | 0.40 mm via pad | assembly: both sides, X-ray, no minimum |
+
+Possible split: bare boards from JLCPCB, soldering in India. Ask first whether they place a 0.4 mm pitch WLCSP on customer boards; neither page says.
