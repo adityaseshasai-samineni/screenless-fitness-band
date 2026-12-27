@@ -2,7 +2,7 @@
 
 A personal, screenless, WHOOP-style wrist band: heart rate, blood oxygen, ECG, skin temperature and motion, over Bluetooth to a phone. This repo holds the schematics, circuit boards, firmware, printable case and pictures.
 
-**Status (27 Dec 2026): design only.** Nothing has been ordered, built or tested. Both boards pass KiCad's electrical (ERC) and board (DRC) checks with 0 violations and 0 unconnected nets. That does not prove they work.
+**Status (27 Dec 2026): design only.** Nothing has been ordered, built or tested. Both boards pass KiCad's electrical (ERC) and board (DRC) checks with 0 violations and 0 unconnected nets. That does not prove they work. On 27 Dec both boards' power chip had one unused pin (SW2) wrongly tied to ground; it is now open, as in Nordic's circuit. The Air's main chips were checked pad by pad and pin by pin against the makers' datasheets that day (`air/LAYOUT.md`).
 
 | | [Standard](standard/) | [Air size](air/) |
 |---|---|---|

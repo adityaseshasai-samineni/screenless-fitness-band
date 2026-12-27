@@ -66,3 +66,8 @@ Schematic changes: ../DESIGN.md note at the top (LED cutoff Q2A/R25/R26, dock re
 - Sensor tracks beside digital ones: same layer **4.1 mm** (was 6.3), neighbouring layer **18.0 mm** (was 26.9).
 - 4 vias sit under the module's unused inner pads (38-55), under solder mask, as such vias did before.
 - Scripts: `band-hw/kicad/work/mod/` (place.py, router_f.cpp, loop.sh, fin.sh, widen.py). Backup: `band-hw/kicad/work/bak/pre_module_2026-12-27/`.
+
+## Power chip's unused output pin, 27 Dec 2026 (night)
+- SW2 (pin 5) of the nPM1300 was tied to GND. Nordic's reference circuits (PS v1.1 Fig. 56, 57) leave it open when BUCK2 is unused. It did nothing while BUCK2 stays off (VSET2 is grounded), but turning BUCK2 on in software would have shorted VSYS to GND. Now unconnected.
+- One short track removed.
+- ERC 0; DRC 0 violations, 0 unconnected, the 4 expected parity warnings; every net one cluster. Parts list and placement file unchanged. Backup: `band-hw/kicad/work/bak/pre_sw2_2026-12-27/`.

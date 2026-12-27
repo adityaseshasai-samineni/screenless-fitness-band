@@ -8,7 +8,7 @@
 | | Standard | Air |
 |---|---|---|
 | Must do | Measure a real YJ-18039 module (pad spacing) against a paper print of the board | Find a battery: at most 3.0 x 10 x 20 mm with protection board, charging at 32 mA allowed |
-| Must do | (Done 27 Dec) Motor corrected to 8 mm: Vybronics VC0825B002F | Compare the ISP2454 pads with the maker's file |
+| Must do | (Done 27 Dec) Motor corrected to 8 mm: Vybronics VC0825B002F | (Done 27 Dec) ISP2454 pads checked against the numbers in the maker's datasheet, all within 0.03 mm |
 | Must do | Written factory quote with filled and capped vias | Same, 6 layers |
 | Must do | Print the case and try the parts in it | Print `snap_dummy` and the case; the tolerances are up to 0.23 mm short |
 | Must do | Check chip rotation in the factory preview | Same, and pick codes for all small parts |

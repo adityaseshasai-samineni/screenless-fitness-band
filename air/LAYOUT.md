@@ -75,7 +75,7 @@ No USB (nRF54L15 has none). Flash is W25Q64JW (8 MB, was 16 MB). ADPD GPIO2/3 ar
 P1.x clock-capable pin choice is from Nordic DevZone and Zephyr examples, not re-checked in the product specification.
 
 ## Not verified
-ISP2454 footprint (scaled from the datasheet drawing), RF/antenna performance in this case with a wrist and battery, ECG noise, optics/barrier, height stack in 3D, cell sourcing.
+Insight SiP's own footprint file, RF/antenna performance in this case with a wrist and battery, ECG noise, optics/barrier, height stack in 3D, cell sourcing.
 
 ## Rebuild notes
 The routed air.kicad_pcb is the master. gen/build_board.py regenerates the placement only (refuses to overwrite a routed board). Router and scripts: work/router, work/{manual,finish,silk,names}.py; final route file work/bak/air_final_v2.route.
@@ -94,3 +94,14 @@ The routed air.kicad_pcb is the master. gen/build_board.py regenerates the place
 - Q2, Q3 = DMN62D1LFB-7B (Diodes DS40517 rev 3: VGS +-20 V, VGS(th) 0.6-1.0 V, 0.53 mm max high, pad layout p.5 identical to Q1's footprint). Not priced.
 - Checks: ERC 0, DRC 0 / 0 unconnected / 0 parity, 308 pads match, heights and antenna keep-out clean, 98 footprints, 223 vias. ECG coupling unchanged (1.2 mm same layer, 9.0 mm adjacent). `work/clusters.py`: each net is one piece of copper. **Run it after every board change**: during this work the cutoff gate was unconnected while DRC reported 0 errors, because a net had been renamed.
 - Scripts: work/airfix.py (placement), work/airroute.sh, work/finish.py, work/nothermal.py, work/names.py. Backup: work/bak/pre_fixround_2026-12-27/.
+
+## Power chip's unused output pin, 27 Dec 2026 (night)
+- SW2 (ball D7) of the nPM1300 was tied to GND. Nordic's reference circuits (PS v1.1 Fig. 56, 57) leave it open when BUCK2 is unused. It did nothing while BUCK2 stays off (VSET2 is grounded), but turning BUCK2 on in software would have shorted VSYS to GND. Now unconnected.
+- Its ground hole moved to the neighbouring ball E7 (PVSS2), and two short tracks beside it (NPM_IRQ, VDD_1V8) were eased by up to 0.2 mm.
+- ERC 0; DRC 0 violations, 0 unconnected, 0 parity issues; every net one cluster. Parts list and placement file unchanged. Backup: `band-hw/kicad-air/work/bak/pre_sw2_2026-12-27/`.
+
+## Audit against the makers' datasheets, 27 Dec 2026 (night)
+- ISP2454 (DS2454 R7 p.12-16): the drawing prints its dimensions, so all 62 pads were recomputed from the numbers: sizes equal, centres within 0.03 mm (`work/audit_isp.py`). All 48 pin names, every ground pad, the antenna link 20-22 and the antenna keep-out are right. The "scaled from the picture" caveat above no longer applies; Insight SiP's own footprint file has still not been compared.
+- Pins and pads read again from the datasheets: nPM1300, ADPD4101, SFH7016, SFH2703, BMI270, TPS61299 pins, TMP117 pins, W25Q64JW, 19-237, DMN2300UFB4, DMN62D1LFB. Only SW2 was wrong.
+- W25Q64JWUUIQ is not in the DTR datasheet's order table (that lists UUIM) but is sold in this package: https://www.lcsc.com/product-detail/C6604692.html
+- Case fit unchanged (`band-mech/air/exports/clearance.txt`): it still depends on a 3.0 x 10 x 20 mm cell, and with every tolerance against it the skin side is 0.23 mm too tight. No battery is confirmed.
