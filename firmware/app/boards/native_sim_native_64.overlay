@@ -1,0 +1,18 @@
+/* SPDX-License-Identifier: Apache-2.0
+ * The minute log and raw log in the unused upper 1 MB of native_sim's 2 MB flash simulator (its own partitions
+ * end at 0x100000). Small sizes; on the W25Q128 they are 2 MB and 14 MB. */
+&flash0 {
+	partitions {
+		band_log: partition@100000 {
+			compatible = "zephyr,mapped-partition";
+			label = "band-log";
+			reg = <0x00100000 0x00010000>;
+		};
+
+		band_raw: partition@110000 {
+			compatible = "zephyr,mapped-partition";
+			label = "band-raw";
+			reg = <0x00110000 0x00080000>;
+		};
+	};
+};

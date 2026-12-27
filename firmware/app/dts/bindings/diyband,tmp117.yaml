@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+description: TMP117, driven by the DIY Band's own code (app/drivers/tmp117.c)
+compatible: "diyband,tmp117"
+include: i2c-device.yaml

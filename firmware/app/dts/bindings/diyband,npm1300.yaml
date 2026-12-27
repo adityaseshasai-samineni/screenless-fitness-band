@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+description: nPM1300 PMIC, driven by the DIY Band's own code (app/drivers/npm1300.c)
+compatible: "diyband,npm1300"
+include: i2c-device.yaml
+properties:
+  int-gpios:
+    type: phandle-array
+    required: true
+    description: nPM1300 GPIO1 set up as interrupt output (NPM_IRQ)
+  charge-current-milliamp:
+    type: int
+    default: 124
+  term-millivolt:
+    type: int
+    default: 4200
+  term-warm-millivolt:
+    type: int
+    default: 4100
+  vbus-limit-milliamp:
+    type: int
+    default: 500
+    enum: [100, 500]

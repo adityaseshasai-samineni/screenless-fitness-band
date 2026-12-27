@@ -2,3 +2,10 @@
 *-backups/
 fp-info-cache
 ~*.lck
+
+exports/
+__pycache__/
+firmware/app/flash.bin
+/firmware/zephyr
+build/
+.venv/

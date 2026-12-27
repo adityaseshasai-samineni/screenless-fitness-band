@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+description: BMI270, driven by the DIY Band's own code (app/drivers/bmi270.c)
+compatible: "diyband,bmi270"
+include: i2c-device.yaml
+properties:
+  axis-order:
+    type: array
+    required: true
+    description: |
+      Output x, y, z as signed chip axes: 1 = chip X, -3 = minus chip Z. Output frame: x along the strap,
+      y along the arm, z out of the skin (band-hw layout).
+  int-gpios:
+    type: phandle-array
+    description: INT1 (FIFO watermark). Not used by the firmware yet; it reads on its own 31 ms tick.

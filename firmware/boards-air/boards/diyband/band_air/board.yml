@@ -1,0 +1,6 @@
+board:
+  name: band_air
+  full_name: DIY Band version B (nRF54L15, Insight SiP ISP2454-LX)
+  vendor: diyband
+  socs:
+    - name: nrf54l15

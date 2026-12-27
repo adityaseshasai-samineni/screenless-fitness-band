@@ -1,0 +1,10 @@
+/* SPDX-License-Identifier: Apache-2.0
+ * For -DBAND_ADPD=ON: the ADPD4101 on i2c0 (address 0x24) with its GPIO0 (data ready) and GPIO1 (time stamp)
+ * on the emulated GPIO port. On hardware: ADPD_INT = P0.29, ADPD_GPIO1 = P1.15, BOOST_EN = P1.11 (band-hw/DESIGN.md). */
+/ {
+	zephyr,user {
+		adpd-int-gpios = <&gpio0 1 0>;
+		adpd-gpio1-gpios = <&gpio0 2 0>;
+		boost-en-gpios = <&gpio0 3 0>; /* active high; 100 k pull-down on the board */
+	};
+};

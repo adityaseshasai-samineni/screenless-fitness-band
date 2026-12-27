@@ -1,0 +1,68 @@
+/* SPDX-License-Identifier: Apache-2.0
+ * Pins from band-hw/kicad-air/LAYOUT.md (module pad in brackets). SCL and SPI SCK are on dedicated clock pins.
+ * No internal pull-ups on I2C: the board has its own, on the rail of each bus. */
+&pinctrl {
+	uart30_default: uart30_default {
+		group1 {
+			psels = <NRF_PSEL(UART_TX, 0, 0)>;	/* TP7 [29] */
+		};
+		group2 {
+			psels = <NRF_PSEL(UART_RX, 0, 1)>;	/* TP8 [27] */
+			bias-pull-up;
+		};
+	};
+	uart30_sleep: uart30_sleep {
+		group1 {
+			psels = <NRF_PSEL(UART_TX, 0, 0)>, <NRF_PSEL(UART_RX, 0, 1)>;
+			low-power-enable;
+		};
+	};
+	i2c20_default: i2c20_default {	/* I2C_A: nPM1300, BMI270, TMP117 */
+		group1 {
+			psels = <NRF_PSEL(TWIM_SCL, 1, 11)>,	/* [48] clock pin */
+				<NRF_PSEL(TWIM_SDA, 1, 14)>;	/* [45] */
+		};
+	};
+	i2c20_sleep: i2c20_sleep {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SCL, 1, 11)>, <NRF_PSEL(TWIM_SDA, 1, 14)>;
+			low-power-enable;
+		};
+	};
+	i2c21_default: i2c21_default {	/* I2C_B: ADPD4101 alone, on VDD_OPT */
+		group1 {
+			psels = <NRF_PSEL(TWIM_SCL, 1, 12)>,	/* [43] clock pin */
+				<NRF_PSEL(TWIM_SDA, 1, 13)>;	/* [41] */
+		};
+	};
+	i2c21_sleep: i2c21_sleep {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SCL, 1, 12)>, <NRF_PSEL(TWIM_SDA, 1, 13)>;
+			low-power-enable;
+		};
+	};
+	spi00_default: spi00_default {	/* flash: the dedicated SPIM00 pins on port 2 */
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 2, 1)>,	/* [6] */
+				<NRF_PSEL(SPIM_MOSI, 2, 2)>,	/* [46] */
+				<NRF_PSEL(SPIM_MISO, 2, 4)>;	/* [44] */
+		};
+	};
+	spi00_sleep: spi00_sleep {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 2, 1)>, <NRF_PSEL(SPIM_MOSI, 2, 2)>, <NRF_PSEL(SPIM_MISO, 2, 4)>;
+			low-power-enable;
+		};
+	};
+	pwm20_default: pwm20_default {	/* MOTOR_GATE: PWM20..22 reach port 1 only */
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 1, 6)>;	/* [35] */
+		};
+	};
+	pwm20_sleep: pwm20_sleep {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 1, 6)>;
+			low-power-enable;
+		};
+	};
+};

@@ -1,0 +1,6 @@
+board:
+  name: band_a
+  full_name: DIY Band version A (nRF52840, Holyiot YJ-18039)
+  vendor: diyband
+  socs:
+    - name: nrf52840

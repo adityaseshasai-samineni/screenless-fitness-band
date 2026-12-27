@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Het Bhavsar, https://github.com/Het-Bhavsar/loop0 (sdk/python).
+# CHANGED for the DIY Band (2026-12): description.
+[project]
+name = "loop0"
+version = "0.1.0"
+description = "loop0 SDK (Apache-2.0, Het Bhavsar), changed for the DIY Band"
+requires-python = ">=3.10"
+[project.optional-dependencies]
+ble = ["bleak>=0.22"]
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools]
+packages = ["loop0"]

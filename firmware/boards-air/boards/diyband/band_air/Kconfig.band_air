@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: Apache-2.0
+config BOARD_BAND_AIR
+	select SOC_NRF54L15_CPUAPP if BOARD_BAND_AIR_NRF54L15_CPUAPP

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+config HW_STACK_PROTECTION
+	default ARCH_HAS_STACK_PROTECTION
+# a crash or a hung thread resets the chip (src/guard.h)
+CONFIG_WATCHDOG=y
+CONFIG_REBOOT=y
+CONFIG_HWINFO=y
+CONFIG_HW_STACK_PROTECTION=y

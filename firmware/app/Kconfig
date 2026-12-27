@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+mainmenu "DIY Band firmware (simulation)"
+
+config BAND_BLE
+	bool "Expose HR over BLE (HRS + BAS + DIS + loop0 command service)"
+	default BT
+	depends on BT
+
+config BAND_AFE_ADPD4101
+	bool "Read the ADPD4101 over I2C instead of the recorded stream (never run on silicon)"
+	default n
+	select I2C
+	select GPIO
+
+config BAND_HW
+	bool "Board drivers (nPM1300, BMI270, TMP117, motor) instead of the stubs (never run on silicon)"
+	select I2C
+	select GPIO
+
+config BAND_CONF_THRESH_PCT
+	int "Minimum confidence (percent) to report an HR value; below -> window rejected"
+	default 50
+	range 0 100
+
+config BAND_LOOP_STREAM
+	bool "Loop the recorded stream forever (for BLE demos)"
+	default y if BAND_BLE
+
+config BAND_EXIT_AT_END
+	bool "Exit the native_sim process after the summary"
+	default y if !BAND_BLE
+
+source "Kconfig.zephyr"

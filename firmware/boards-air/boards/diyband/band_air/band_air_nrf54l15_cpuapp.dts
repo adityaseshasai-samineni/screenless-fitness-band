@@ -1,0 +1,201 @@
+/* SPDX-License-Identifier: Apache-2.0
+ * DIY Band version B: nRF54L15 in an Insight SiP ISP2454-LX (32 MHz and 32.768 kHz crystals inside, DC/DC parts
+ * inside). Pins from band-hw/kicad-air/LAYOUT.md. Builds; NEVER RUN on a chip. */
+/dts-v1/;
+#include <nordic/nrf54l15_cpuapp.dtsi>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/i2c/i2c.h>
+#include <zephyr/dt-bindings/pwm/pwm.h>
+#include <zephyr/dt-bindings/regulator/nrf5x.h>
+#include "band_air_nrf54l15_cpuapp-pinctrl.dtsi"
+
+/ {
+	model = "DIY Band version B";
+	compatible = "diyband,band-air";
+
+	chosen {
+		zephyr,sram = &cpuapp_sram_app;
+		zephyr,flash-controller = &rram_controller;
+		zephyr,flash = &cpuapp_rram;
+		zephyr,code-partition = &code_partition;
+		zephyr,console = &uart30;
+		zephyr,ieee802154 = &ieee802154;
+	};
+
+	aliases {
+		watchdog0 = &wdt31;	/* fed by src/hw_zephyr.c */
+	};
+
+	zephyr,user {
+		boost-en-gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;	/* [32] TPS61299 EN, 100 k pull-down */
+		pwms = <&pwm20 0 PWM_USEC(40) PWM_POLARITY_NORMAL>;	/* MOTOR_GATE, 25 kHz */
+		pwm-names = "motor";
+		flash = <&w25q64>;				/* on LOADSW2: started by hw_zephyr.c */
+		adpd-int-gpios = <&gpio1 4 GPIO_ACTIVE_HIGH>;	/* [40] ADPD GPIO0 */
+		adpd-gpio1-gpios = <&gpio1 5 GPIO_ACTIVE_HIGH>;	/* [38] ADPD GPIO1 */
+		adpd-i2c = <&i2c21>;
+		adpd-i2c-addr = <0x24>;
+	};
+};
+
+&cpuapp_sram {
+	status = "okay";
+};
+
+/* RRAM: one image (no bootloader, updates over SWD) and the pairings */
+&cpuapp_rram {
+	partitions {
+		ranges;
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		code_partition: partition@0 {
+			compatible = "zephyr,mapped-partition";
+			label = "code";
+			reg = <0x0 0x174000>;		/* 1488 KB */
+		};
+		storage_partition: partition@174000 {
+			compatible = "zephyr,mapped-partition";
+			label = "storage";
+			reg = <0x174000 DT_SIZE_K(36)>;
+		};
+	};
+};
+
+/* The module datasheet (DS2454 R7 p.8) asks for 19 pF; the SoC and Zephyr stop at 18 pF. */
+&lfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <18000>;
+};
+
+/* The module's own crystal. Its accuracy is not confirmed: 100 ppm is a cautious value (a little more receive time). */
+&lfclk {
+	status = "okay";
+	k32src = "xtal";
+	k32src-accuracy-ppm = <100>;
+};
+
+/* Value of Nordic's own DK; the module datasheet gives none. Check the radio frequency on the bench. */
+&hfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <15000>;
+};
+
+&regulators {
+	status = "okay";
+};
+
+&vregmain {
+	status = "okay";
+	regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
+};
+
+&grtc {
+	owned-channels = <0 1 2 3 4 5 6 7 8 9 10 11>;
+	child-owned-channels = <3 4 7 8 9 10 11>;
+	status = "okay";
+};
+
+&gpio0 { status = "okay"; };
+&gpio1 { status = "okay"; };
+&gpio2 { status = "okay"; };
+&gpiote20 { status = "okay"; };
+&gpiote30 { status = "okay"; };
+&radio { status = "okay"; };
+&ieee802154 { status = "okay"; };
+&temp { status = "okay"; };
+&clock { status = "okay"; };
+&xo { status = "okay"; };
+&wdt31 { status = "okay"; };
+
+&uart30 {
+	status = "okay";
+	current-speed = <115200>;
+	pinctrl-0 = <&uart30_default>;
+	pinctrl-1 = <&uart30_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+&i2c20 { /* I2C_A */
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;
+	zephyr,concat-buf-size = <512>;
+	zephyr,flash-buf-max-size = <512>;
+	pinctrl-0 = <&i2c20_default>;
+	pinctrl-1 = <&i2c20_sleep>;
+	pinctrl-names = "default", "sleep";
+
+	npm1300@6b {
+		compatible = "diyband,npm1300";
+		reg = <0x6b>;
+		int-gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;	/* [33] NPM_IRQ (nPM1300 GPIO1) */
+		charge-current-milliamp = <32>;			/* nPM1300 minimum; the cell must allow it */
+		term-millivolt = <4200>;
+		term-warm-millivolt = <4100>;
+		vbus-limit-milliamp = <100>;			/* the dock has a 100 mA PTC */
+	};
+
+	bmi270@68 {
+		compatible = "diyband,bmi270";
+		reg = <0x68>;
+		int-gpios = <&gpio1 7 GPIO_ACTIVE_HIGH>;	/* [36] INT1; INT2 on P1.09 unused */
+		/* U6 on the skin side at rotation 0 (version A: 180): chip X = -y, chip Y = -x, chip Z = -z */
+		axis-order = <(-2) (-1) (-3)>;
+	};
+
+	tmp117@48 {
+		compatible = "diyband,tmp117";
+		reg = <0x48>;
+	};
+};
+
+&i2c21 { /* I2C_B */
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;
+	pinctrl-0 = <&i2c21_default>;
+	pinctrl-1 = <&i2c21_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+&pwm20 {
+	status = "okay";
+	pinctrl-0 = <&pwm20_default>;
+	pinctrl-1 = <&pwm20_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+&spi00 {
+	status = "okay";
+	cs-gpios = <&gpio2 5 GPIO_ACTIVE_LOW>;		/* [42] */
+	pinctrl-0 = <&spi00_default>;
+	pinctrl-1 = <&spi00_sleep>;
+	pinctrl-names = "default", "sleep";
+
+	w25q64: flash@0 {
+		compatible = "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <8000000>;
+		jedec-id = [ef 60 17];		/* W25Q64JW-IQ; -IM reads ef 80 17 */
+		size = <DT_SIZE_M(64)>;		/* bits: 8 MB */
+		has-dpd;
+		t-enter-dpd = <3000>;		/* tDP 3 us */
+		t-exit-dpd = <30000>;		/* tRES1 30 us */
+		zephyr,deferred-init;		/* its supply is a switch in the PMIC */
+		zephyr,pm-device-runtime-auto;
+
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			band_log: partition@0 {		/* the minute log, 2 MB */
+				label = "band-log";
+				reg = <0x000000 0x200000>;
+			};
+			band_raw: partition@200000 {	/* the raw log, 6 MB */
+				label = "band-raw";
+				reg = <0x200000 0x600000>;
+			};
+		};
+	};
+};
