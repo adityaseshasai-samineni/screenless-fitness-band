@@ -3,7 +3,7 @@
 Firmware for the screenless BLE band on Zephyr v4.5.1 `native_sim/native/64`, with parts of the open-source
 [loop0](https://github.com/Het-Bhavsar/loop0) firmware merged in (2026-12). **Nothing here has run on silicon.** The
 drivers (ADPD4101, nPM1300, BMI270, TMP117, motor) are tested only against our own models of the chips, written from
-the datasheets. No ARM build has ever been made. No number has been checked on a wrist.
+the datasheets. It builds for both real chips (nRF52840 and nRF54L15). No number has been checked on a wrist.
 
 The heart rate is ours (`lib/hr`, unchanged), from a recorded wrist stream by default. Phones see a standard BLE heart
 rate sensor, as before, plus loop0's command service (logs, ECG, HRV, raw signals).
@@ -163,9 +163,8 @@ stack: inside the nRF52840's 256 KB, but not measured on it.
 0.5 KB, before the I2C driver and printk; 4 KB should leave over half free. Measure with the thread analyser on hardware.
 
 ## Not done / limits
-* **No ARM build.** For `band_a` only the devicetree and Kconfig were processed (the 12 Kconfig warnings are all
-  "module not there"). `hw_zephyr.c` was compiled for native_sim only, so its nRF52840 lines (`USBREGSTATUS`) and the
-  QSPI, PWM and TWIM drivers were never compiled. RAM, stacks (board 2 KB, sensor 4 KB) and current are unmeasured.
+* **Builds for both real chips, never run on one** (nRF52840: about 245 KB flash, 163 KB RAM; nRF54L15: 250 KB,
+  162 KB). Stacks (board 2 KB, sensor 4 KB) and current are unmeasured.
 * Ship mode has no trigger. SW1 is not fitted (band-mech/MECH.md), so no long-press reset.
 * BMI270 INT1 and TMP117 ALERT are not used. Accelerometer current at 100 Hz low power was not measured.
 * Flash started once at boot; if the PMIC was missing then, no logs until a reboot.

@@ -1,6 +1,8 @@
 # Screenless fitness band
 
-A personal, screenless, WHOOP-style wrist band: heart rate, blood oxygen, ECG, skin temperature and motion, over Bluetooth to a phone. This repo holds the schematics, circuit boards, firmware, printable case and pictures.
+A personal, screenless, WHOOP-style wrist band: heart rate, ECG, skin temperature and motion, over Bluetooth to a phone. (The light sensor also has red and infrared LEDs, but the firmware does not calculate blood oxygen.) This repo holds the schematics, circuit boards, firmware, printable case and pictures.
+
+Much of the firmware builds on **[loop0](https://github.com/Het-Bhavsar/loop0)** by Het Bhavsar: [thank you, and what came from where](#thank-you-loop0).
 
 **Status (27 Dec 2026): design only.** Nothing has been ordered, built or tested. Both boards pass KiCad's electrical (ERC) and board (DRC) checks with 0 violations and 0 unconnected nets. That does not prove they work. On 27 Dec both boards' power chip had one unused pin (SW2) wrongly tied to ground; it is now open, as in Nordic's circuit. The Air's main chips were checked pad by pad and pin by pin against the makers' datasheets that day (`air/LAYOUT.md`).
 
@@ -75,6 +77,40 @@ To change a part, edit the script and run it (Python with `build123d`, `numpy`, 
 
 ## Firmware
 See [firmware/](firmware/README.md). It builds for both bands but has never run on a real chip.
+
+## Thank you, loop0
+
+A big thank you to **[Het Bhavsar](https://github.com/Het-Bhavsar)**, who made **[loop0](https://github.com/Het-Bhavsar/loop0)**, an open, screenless band, and shared it with everyone. A large part of this firmware stands on that work. If you like this project, go and star loop0.
+
+**What we took from loop0** (Apache-2.0, © 2026 Het Bhavsar)
+- The driver for the light-sensor and ECG chip
+- The minute log and the raw-signal log
+- Step counting, ECG beat detection, heart-rate variability (HRV) and sleep
+- The Bluetooth command protocol
+- The Python SDK
+- Parts of the main app, the Bluetooth code and the tests
+
+**What we changed in it**
+- Moved the driver from the ADPD4100 on SPI to the ADPD4101 on I2C, with our pins and LEDs
+- Added a stronger low-light mode, meant for darker skin, and a colour mode
+- Made the raw log work on our NOR flash instead of NAND
+- Retuned the motion, step, HRV and ECG code for our sampling rates
+- Extended the protocol to version 6 and updated the SDK to match
+
+**What we added**
+- Our own heart-rate algorithm, used in place of loop0's
+- The standard Bluetooth heart-rate service, so ordinary phone apps can read the band
+- Drivers for our charger, motion, temperature and motor parts, with fault handling
+- Firmware support for our two boards (nRF52840 and nRF54L15)
+- Both circuit boards, both cases, the charging docks and the assembly guide. No loop0 hardware or case files are used here.
+
+File-by-file list: [firmware](firmware/app/lib/loop0/NOTICE.md) · [Python SDK](firmware/sdk/python/NOTICE.md). This is a separate project: loop0 and its author have not reviewed or endorsed it, and any mistakes here are ours.
+
+## Licences
+- Code from loop0, with our changes to it: [Apache-2.0](firmware/app/lib/loop0/LICENSE)
+- `firmware/app/lib/nsx-physiokit`: Ambiq, [BSD-3-Clause](firmware/app/lib/nsx-physiokit/LICENSE)
+- Recorded test data: cut from PPG-DaLiA, CC BY 4.0 ([details](firmware/app/data/README.md))
+- Our own boards, cases, documents and other code: no licence chosen yet
 
 ## Opening the boards
 Use KiCad 10: open `standard/band.kicad_pro` or `air/air.kicad_pro`.
