@@ -30,7 +30,7 @@ const quit = e => { console.error(e); $('#wait').textContent = 'The 3D model cou
   $('#explore .tools')?.remove(); $('#explore .lab')?.replaceWith(mk('p', { textContent: 'The model needs 3D graphics, which this browser does not offer. This drawing names every layer.' }), mk('a', { href: `${FILE}cad/air-exploded.png` }, mk('img', { className: 'wide', src: 'img/air-exploded.webp', alt: 'The Air taken apart, with every layer named' }))); };
 
 (async () => {
-  const { Stage, APART } = await import('./band3d.js');
+  const { Stage, APART } = await import('./band3d.js?v=428dd2ea');
   // ---- the story: one scene per section; scrolling moves between them
   const D = Math.PI / 180, A = (x, all = {}) => ({ ...all, ...x });
   const SCENES = [
