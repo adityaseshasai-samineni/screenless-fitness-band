@@ -69,6 +69,8 @@ Each part comes as STL (to print) and STEP (to edit).
 
 To change a part, edit the script and run it (Python with `build123d`, `numpy`, `matplotlib`, `numpy-stl`, `scipy`): `python pod.py`, `python dock.py`, or in `case/air` `python shell.py`. New files go to `exports/`. Notes: [standard](case/MECH.md), [Air](case/air/MECH.md).
 
+**Parts to buy or have made:** [ORDER_LIST.md](ORDER_LIST.md). **Factory quote for the standard board:** [standard/quote](standard/quote/) (not sent, not an order).
+
 **Putting it together:** [ASSEMBLY.md](ASSEMBLY.md), written for a first-timer.
 
 ## Firmware

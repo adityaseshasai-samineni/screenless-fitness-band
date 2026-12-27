@@ -210,7 +210,7 @@
   (symbol (lib_id "band:Motor") (at 190.5 60.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid 230bd68a-1891-542b-9de9-ccf0497379d4)
     (property "Reference" "M1" (at 190.5 54.15 0) (effects (font (size 1.27 1.27)) ))
-    (property "Value" "LCM1027A2445F ERM 3V (wires to pads)" (at 190.5 67.77 0) (effects (font (size 1.27 1.27)) ))
+    (property "Value" "VC0825B002F ERM 3V 8x2.5mm (wires to pads)" (at 190.5 67.77 0) (effects (font (size 1.27 1.27)) ))
     (property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_1x02_P1.27mm_Vertical_SMD_Pin1Left" (at 190.5 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 190.5 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid 8701cad8-63e9-5e13-b770-7d7576087275))
