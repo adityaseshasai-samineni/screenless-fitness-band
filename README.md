@@ -107,10 +107,13 @@ A big thank you to **[Het Bhavsar](https://github.com/Het-Bhavsar)**, who made *
 File-by-file list: [firmware](firmware/app/lib/loop0/NOTICE.md) · [Python SDK](firmware/sdk/python/NOTICE.md). This is a separate project: loop0 and its author have not reviewed or endorsed it, and any mistakes here are ours.
 
 ## Licences
-- Code from loop0, with our changes to it: [Apache-2.0](firmware/app/lib/loop0/LICENSE)
-- `firmware/app/lib/nsx-physiokit`: Ambiq, [BSD-3-Clause](firmware/app/lib/nsx-physiokit/LICENSE)
-- Recorded test data: cut from PPG-DaLiA, CC BY 4.0 ([details](firmware/app/data/README.md))
-- Our own boards, cases, documents and other code: no licence chosen yet
+**Our own work is under the [MIT licence](LICENSE)**: circuit boards, cases, docks, documents, pictures and the heart-rate algorithm (`firmware/app/lib/hr`). You may use, change and sell it if you keep the licence notice.
+
+These parts have their own licences, which still apply:
+- **loop0's code, with our changes to it** (`firmware/app/lib/loop0`, `firmware/sdk`, and the files listed in its [notice](firmware/app/lib/loop0/NOTICE.md)): © 2026 Het Bhavsar, [Apache-2.0](firmware/app/lib/loop0/LICENSE)
+- **Any other file marked `Apache-2.0` at the top**, which is most of the firmware: Apache-2.0
+- **`firmware/app/lib/nsx-physiokit`**: Ambiq, [BSD-3-Clause](firmware/app/lib/nsx-physiokit/LICENSE)
+- **Recorded test data** (`firmware/app/data` and `firmware/app/src/stream_data.c`): cut from PPG-DaLiA, CC BY 4.0 ([details](firmware/app/data/README.md))
 
 ## Opening the boards
 Use KiCad 10: open `standard/band.kicad_pro` or `air/air.kicad_pro`.

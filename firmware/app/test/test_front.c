@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0
+ * Parts follow loop0 firmware/tests, Copyright 2026 Het Bhavsar, https://github.com/Het-Bhavsar/loop0. CHANGED for the DIY Band.
  * front.c with the real driver against the chip model: the LED supply (BOOST_EN), the dock, faults and recovery. */
 #include "chip_model.h"
 #include "front.h"
