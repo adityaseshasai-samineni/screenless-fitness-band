@@ -1,5 +1,9 @@
 # Screenless fitness band
 
+**[Take it apart in 3D](https://adityaseshasai-samineni.github.io/screenless-fitness-band/)** · **[Every component and file to make it](make_it_real.md)**
+
+![The Air: a small graphite pod with four steel plates on top](cad/air-finished.png)
+
 A personal, screenless, WHOOP-style wrist band: heart rate, ECG, skin temperature and motion, over Bluetooth to a phone. (The light sensor also has red and infrared LEDs, but the firmware does not calculate blood oxygen.) This repo holds the schematics, circuit boards, firmware, printable case and pictures.
 
 Much of the firmware builds on **[loop0](https://github.com/Het-Bhavsar/loop0)** by Het Bhavsar: [thank you, and what came from where](#thank-you-loop0).
@@ -8,7 +12,7 @@ Much of the firmware builds on **[loop0](https://github.com/Het-Bhavsar/loop0)**
 
 | | [Standard](standard/) | [Air size](air/) |
 |---|---|---|
-| Body | 40 × 26 × 11.1 mm (47.2 long with strap lugs) | 34.9 × 17 × 8.3 mm |
+| Body | 40 × 26 × 11.1 mm (47.2 long with strap lugs) | 34.8 × 16.5 × 8.3 mm |
 | Board | 30.8 × 22 × 0.8 mm, 4 layers | 28.8 × 14 × 0.8 mm, 6 layers |
 | Processor and Bluetooth | nRF52840 (Holyiot YJ-18039) | nRF54L15 (ISP2454) |
 | Battery | 250 mAh (502030) | **none found that fits yet** |
@@ -16,6 +20,18 @@ Much of the firmware builds on **[loop0](https://github.com/Het-Bhavsar/loop0)**
 | Build order | **first** | later |
 
 Both use an ADPD4101 light-sensor and ECG chip, 2× SFH7016 LEDs, 4× SFH2703 light sensors, BMI270 motion, TMP117 skin temperature and an nPM1300 charger.
+
+## CAD drawings
+
+| Standard | Air |
+|---|---|
+| [![Standard, every layer named](cad/standard-exploded.png)](cad/standard-exploded.png) | [![Air, every layer named](cad/air-exploded.png)](cad/air-exploded.png) |
+| [Sizes](cad/standard-case-sizes.png) · [metal parts](cad/standard-metal-parts.png) · [PDF](cad/standard-case-and-assembly.pdf) | [Sizes and metal plates](cad/air-case-sizes.png) · [PDF](cad/air-case.pdf) |
+| Every component named: [battery side](cad/standard-board-battery-side.png) · [skin side](cad/standard-board-skin-side.png) · [PDF](cad/standard-board-components.pdf) | Every component named: [battery side](cad/air-board-battery-side.png) · [skin side](cad/air-board-skin-side.png) · [PDF](cad/air-board-components.pdf) |
+| [How it charges: contacts and spring pins](cad/standard-charging.png) | [How it charges: contacts and spring pins](cad/air-charging.png) |
+| 3D: [whole band](cad/standard-assembly.step) · [dock](cad/standard-dock-assembly.step) | 3D: [whole band](cad/air-assembly.step) |
+
+The pictures are computer renders: no band has been built. The scripts that draw them are in [cad/](cad/).
 
 ## Standard band
 
@@ -71,7 +87,7 @@ Each part comes as STL (to print) and STEP (to edit).
 
 To change a part, edit the script and run it (Python with `build123d`, `numpy`, `matplotlib`, `numpy-stl`, `scipy`): `python pod.py`, `python dock.py`, or in `case/air` `python shell.py`. New files go to `exports/`. Notes: [standard](case/MECH.md), [Air](case/air/MECH.md).
 
-**Parts to buy or have made:** [ORDER_LIST.md](ORDER_LIST.md). **Factory quote for the standard board:** [standard/quote](standard/quote/) (not sent, not an order).
+**Parts to buy or have made:** [make_it_real.md](make_it_real.md) has everything in one list; [ORDER_LIST.md](ORDER_LIST.md) has stock and board makers. **Factory quote for the standard board:** [standard/quote](standard/quote/) (not sent, not an order).
 
 **Putting it together:** [ASSEMBLY.md](ASSEMBLY.md), written for a first-timer.
 

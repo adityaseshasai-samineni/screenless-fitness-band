@@ -1,6 +1,6 @@
-# Version B layout: Fitbit Air size (air.kicad_pcb), 2026-12-27
+# Version B layout: Air size (air.kicad_pcb), 2026-12-27
 
-Board 28.8 x 14.0 x 0.8 mm (corner R 6, 7.3 mm motor hole), for the 34.9 x 17 x 8.3 mm pebble in band-mech/AIR_SIZE_STUDY.md.
+Board 28.8 x 14.0 x 0.8 mm (corner R 6, 7.3 mm motor hole), for the 34.8 x 16.5 x 8.3 mm pebble in band-mech/AIR_SIZE_STUDY.md.
 
 ## Stack (6 layers)
 F (battery side) / In1 GND plane / In2 signal / In3 signal / In4 signal + GND fill / B (skin side). GND pours on all signal layers, stitching vias.

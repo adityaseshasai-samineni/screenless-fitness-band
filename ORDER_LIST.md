@@ -1,5 +1,7 @@
 # Order list, both bands (27 Dec 2026)
 
+Every component in one list, with the files for each maker: [make_it_real.md](make_it_real.md).
+
 **Radio module pads corrected on 27 Dec 2026** from the numbers printed in the maker's drawing (13.5 mm across the pads, 1.10 mm apart). Still check a real module on `standard/module-check/module_check_A4.pdf` before paying for boards: the drawing gives 5.5 + 16 mm for a 22.3 mm module, so one of its lengths is wrong.
 
 **Do not order yet: see "Before ordering".** Nothing has been built or tested. Stock was read from the JLCPCB parts search on 27 Dec 2026 unless a line says 22 Dec.
@@ -82,12 +84,12 @@
 | Bottom cover, black or opaque resin | 1 | `bottom_cover.stl` |
 | Two window pieces, clear resin | 1 + 1 | `window_plate.stl`, `window_led.stl` |
 | Skin contacts, 316L steel, turned: head 5.4 x 0.25 mm, stem 3.2 mm | 2 | `case/MECH.md`, "Sealing" |
-| Finger contact, 316L steel, 4 mm disc | 1 | same |
+| Finger contact, 316L steel, turned: flange 5.0 x 0.35 mm, face 3.1 mm, 1.0 mm high (the "4 mm disc" in older versions does not fit) | 1 | same |
 | Dock pins, steel, 1.1 mm with 1.5 mm flange | 3 | same |
 | Copper temperature slug, 3.0 mm with 4.4 mm flange | 1 | same |
 | Dock body, lid, gauge (nylon or PETG) | 1 each | `dock_body.stl`, `dock_lid.stl`, `dock_gauge.stl` |
 
-There are no workshop drawings for the metal parts yet.
+Workshop drawings: [standard-metal-parts.png](cad/standard-metal-parts.png), 3D files in [cad/metal](cad/metal/).
 
 ## 5. Dock parts
 P75 spring pins with round tip and softest spring x 3 (buy 10), 6 x 6 x 7 mm push button, resettable fuse 500 mA hold, old USB-A cable, M2 x 8 self-tapping screws x 4, cable tie, heat-shrink.
@@ -153,19 +155,19 @@ ADPD4101BCBZR7, TMP117AIDRVR and TPS61299DRLR as above, and the **ISP2454-LX-JT*
 ## 3. Parts you add by hand
 | Part | Qty |
 |---|---|
-| Battery: candidate **KP 301020, 45 mAh** (Zbotic, about Rs 79 according to Gemini, not verified: their page blocks automated reading). Ask the seller for the length **with** its protection board (our space is 20 mm, the board often adds 1.5 to 2 mm) and the highest charging current (32 mA needed) | 1 |
+| Battery: candidate **KP 301020, 45 mAh** (Zbotic, about Rs 79, not verified: their page blocks automated reading). Ask the seller for the length **with** its protection board (our space is 20 mm, the board often adds 1.5 to 2 mm) and the highest charging current (32 mA needed) | 1 |
 | Coin motor 7 mm, LCM0720A3134F (C2895081, 8,851 in stock) | 1 |
 | 316L rod 1.6 mm (TIG filler rod), 0.8 mm long | 1 |
 | Clear UV resin, black RTV silicone, thermal putty, flexible epoxy, Kapton | some |
 | 36 AWG enamelled wire, stainless-steel flux | some |
-| Strap that fits a Fitbit Air | 1 |
+| Strap (not designed yet) | 1 |
 
 ## 4. Custom-made
 | Part | Qty | File |
 |---|---|---|
 | Circuit board, 6 layers, 0.8 mm, filled and capped vias, assembled | 1 | `air/fab/` |
 | Snap dummy (print first), bottom shell, top shell, dock | 1 each | `case/air/print/` |
-| Cut 316L plates: E1, E3, RST 0.2 mm; E2, Charge +, Charge - 0.3 mm | 6 | outlines in `case/air/MECH.md` |
+| Cut 316L plates: E1, E3, RST 0.2 mm; E2, Charge +, Charge - 0.3 mm | 6 | `cad/metal/air_plate_*.dxf` |
 
 ## 5. Dock parts
 Pogo pins with about 0.9 mm barrel x 3, push button, resettable fuse 100 mA hold, USB cable.

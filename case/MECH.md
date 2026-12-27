@@ -21,11 +21,12 @@ CAD: build123d 0.15 on Python 3.14 (venv in `.venv`). Run `.venv/bin/python pod.
   - The LED chamber wall was a **loose ring** (nothing held it). It now runs from the skin to the PCB through the window, with two bridges; the window is two clear pieces (`window_plate`, `window_led`), so no clear path for LED light runs under the wall.
   - Temperature slug ends at z 0.65 (its top collided with the TMP117). Back contact seats 5.2 → 4.6 mm (the flange would have touched the nPM1300).
   - **Strap lugs for 20 mm** printed on the shell: overall length 47.2 mm; the body stays 40 × 26 × 11.1.
+- rev 7 (27 Dec 2026): outside corners squarer (radius 5.5 → 4.5, top edge 1.5 → 1.0). Before, the cavity corners left only 0.04 mm of wall and **broke through** in the top 0.2 mm, so the case would have leaked. The wall is now at least 0.9 mm there, and `pod.py` checks it on every run.
 - rev 3: battery modelled as full rectangular pouch; cavity corner radius 4.3 → 1.5 mm (`CAV_R`).
 - rev 2: 40 mm long, antenna keep-out, plastic pegs at +X.
 
 ## Outside dimensions
-Body **40.0 × 26.0 × 11.1 mm**; **47.2 mm** long with the lugs. Plan corner radius 5.5, top-edge fillet 1.5, skin-edge fillet 0.6.
+Body **40.0 × 26.0 × 11.1 mm**; **47.2 mm** long with the lugs. Plan corner radius 4.5, top-edge fillet 1.0, skin-edge fillet 0.6.
 
 ## Stack-up (Z, skin to top)
 | Layer | mm | z range |
@@ -49,7 +50,7 @@ The motor (Ø8 × 2.5) sits in the Ø8.4 PCB cut-out, z 1.1 – 3.6, glued to th
 ## Sealing
 - Face seal: O-ring groove in the cover top, 1.2 × 0.65, centreline half-extents 18.9 × 11.9, corner radius 11, length about 104 mm; 0.9 mm nitrile cord, cut and glued. The shell ledge (0.7 tall, 2.2 wide) presses on it and seats the PCB. No pocket reaches the groove (checked).
 - Two M1.4 self-tapping screws (−X corners), glue pegs at +X: the squeeze at +X depends on the glue joint, test it.
-- Contacts, 316L steel, epoxied. Back contacts (−12.1, ±6.8): Ø5.4 head on the skin side, Ø3.2 stem (rev 6). Top finger contact: Ø4 disc (−8, 0) in a Ø5.2 seat in the top wall (0.6 mm of wall left around it). The board pads are **0.75 mm above the stems**: bridge with a spring or a piece of conductive foam about 2.5 × 2.5 mm, laid toward the board edge. It must not touch the nPM1300, 0.4 mm from the E3 stem.
+- Contacts, 316L steel, epoxied. Back contacts (−12.1, ±6.8): Ø5.4 head on the skin side, Ø3.2 stem (rev 6). Top finger contact at (−8, 0): stepped, Ø5.0 × 0.35 flange in the Ø5.2 seat inside, Ø3.1 face through the Ø3.2 hole, 0.05 proud (0.6 mm of wall left around it). An earlier note said "Ø4 disc", which does not fit. Drawings: `cad/standard-metal-parts.png`. The board pads are **0.75 mm above the stems**: bridge with a spring or a piece of conductive foam about 2.5 × 2.5 mm, laid toward the board edge. It must not touch the nPM1300, 0.4 mm from the E3 stem.
 - Skin temperature: copper slug at (0, 8), Ø3.0 shaft, Ø4.4 flange, ends at z 0.65; thin gap pad to the TMP117 (0.1 – 0.2 mm).
 - Dock pins: three glued steel pins (rev 5). Pads are 0.75 mm above the flanges: bridge with a spring or conductive foam. GND and RESET flanges are 0.39 mm apart: **separate pieces of foam, must not touch**. The glue is the seal: leak-test an empty case.
 

@@ -8,8 +8,9 @@ from build123d import *
 # ------------------------------------------------------------------ PARAMETERS
 # outside
 L, W = 40.0, 26.0              # outside footprint
-R_OUT = 5.5                    # plan-view corner radius
-FIL_TOP, FIL_BOT = 1.5, 0.6    # top-edge / skin-edge fillets
+R_OUT = 4.5                    # plan-view corner radius (rev 7: was 5.5, which left 0.04 mm of wall at the cavity corners)
+FIL_TOP, FIL_BOT = 1.0, 0.6    # top-edge / skin-edge fillets (rev 7: top was 1.5, the cavity corners broke through)
+CORNER_WALL = 0.9              # least wall at the rounded corners
 # walls
 T_BOT = 1.0                    # bottom cover thickness
 T_TOP = 1.0                    # top wall thickness (rev 5: back to 1.0, the thin flash gave the height back)
@@ -100,6 +101,17 @@ def cyl(x, y, d, z0, z1):
 corners = [(sx, sy) for sx in (1, -1) for sy in (1, -1)]
 
 # ------------------------------------------------------------------ TOP SHELL (z from T_BOT to H)
+def make_cavity():
+    """space for the battery and board; its corners follow the outside corners so that CORNER_WALL stays"""
+    z = (z_cover_top + LEDGE_H, z_inner_top)
+    return rr(L - 2 * T_WALL, W - 2 * T_WALL, CAV_R, *z) & rr(L - 2 * CORNER_WALL, W - 2 * CORNER_WALL, R_OUT - CORNER_WALL, *z)
+
+def thin_wall(t):
+    """volume of the cavity that lies nearer than t to the outside skin (0 = wall is at least t everywhere)"""
+    keep = rr(L - 2 * t, W - 2 * t, R_OUT - t, z_cover_top - 1, H - t)
+    if FIL_TOP > t: keep = fillet(keep.edges().filter_by(Axis.Z, reverse=True).filter_by(lambda e: abs(e.center().Z - H + t) < 1e-3), FIL_TOP - t)
+    v = (make_cavity() - keep); return v.volume if v else 0.0
+
 def make_shell():
     outer = rr(L, W, R_OUT, z_cover_top, H)
     outer = fillet(outer.edges().filter_by(Axis.Z, reverse=True).filter_by(lambda e: abs(e.center().Z - H) < 1e-3), FIL_TOP)
@@ -113,7 +125,7 @@ def make_shell():
         if sx > 0 and sy > 0:
             lug = lug - box(*KEY_X, y0 - 0.1, y1 + 0.1, 0, KEY_TOP)
         outer = outer + lug
-    cav = rr(L - 2 * T_WALL, W - 2 * T_WALL, CAV_R, z_cover_top + LEDGE_H, z_inner_top)
+    cav = make_cavity()
     # lower ledge cavity: inboard of O-ring groove (ledge covers groove)
     inner_half = (OR_HALF[0] - OR_GW / 2 - 0.5, OR_HALF[1] - OR_GW / 2 - 0.5)
     cav_low = rr(2 * inner_half[0], 2 * inner_half[1], OR_RAD - 1.1, z_cover_top - 0.01, z_cover_top + LEDGE_H + 0.01)
@@ -285,6 +297,9 @@ if __name__ == "__main__":
         v = vol_int(a, b)
         if not v <= limit:
             bad.append(f"{what}: {v:.3f} mm3")
+    if thin_wall(0.85) > 1e-4:
+        bad.append(f"shell wall under 0.85 mm: {thin_wall(0.85):.4f} mm3 of cavity too near the outside")
+    print(f"shell wall at least 0.85 mm: {thin_wall(0.85) <= 1e-4}")
     bb = Compound([shell, cover]).bounding_box()
     body = vol_int(rr(L, W, R_OUT, 0, H), box(-L, L, -W, W, 0, H))
     print(f"OUTSIDE body {L} x {W} x {H:.2f}; with strap lugs {bb.size.X:.1f} x {bb.size.Y:.1f} x {bb.size.Z:.2f} mm")

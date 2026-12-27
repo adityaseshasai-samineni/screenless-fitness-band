@@ -1,6 +1,6 @@
 # Version B case, contacts and dock (Air size), 2026-12-27
 
-Personal use only; no third-party branding. Nothing printed or tried. Outer size unchanged: 34.9 x 17 x 8.3 mm,
+Personal use only; no third-party branding. Nothing printed or tried. Outer size unchanged: 34.8 x 16.5 x 8.3 mm,
 outline traced from photos (+-0.2 mm), so **print `exports/snap_dummy` and try it in a real band first**.
 
 ## Files

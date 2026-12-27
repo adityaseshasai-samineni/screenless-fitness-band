@@ -1,4 +1,4 @@
-"""Version B mechanical constants; shell model copied from band-mech/air_fit.py (traced Fitbit Air outline, +-0.2 mm)."""
+"""Version B mechanical constants; shell model copied from band-mech/air_fit.py (outline traced by eye, +-0.2 mm)."""
 import numpy as np
 WALL = 0.8          # printed resin wall (SLA), everywhere
 FIT = 0.10          # extra clearance part-to-wall

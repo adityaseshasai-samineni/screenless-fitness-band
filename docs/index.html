@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screenless fitness band</title>
+<meta name="description" content="An open design for a screenless fitness band. Take it apart in 3D and see where all 83 components sit.">
+<meta property="og:title" content="Screenless fitness band"><meta property="og:description" content="Take it apart in 3D and see where every component sits."><meta property="og:image" content="img/air-finished.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='10' width='26' height='12' rx='6' fill='%23ee4b3a'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/outfit@5.1.0/index.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<header><a href="#top" class="logo">Screenless band</a><nav><a href="#explore">3D model</a><a href="#compare">Two sizes</a><a href="#drawings">Drawings</a><a href="#make">Make it</a><a href="https://github.com/adityaseshasai-samineni/screenless-fitness-band">GitHub</a></nav></header>
+<main id="top">
+<div class="story" id="story">
+  <div class="stage"><canvas id="c1" aria-label="3D model of the Air band. Drag sideways to turn it."></canvas><div class="tags" id="t1" aria-hidden="true"></div><img id="still" src="img/air-finished-cut.webp" alt="The Air: a small graphite pod with four steel plates on top"><p class="wait" id="wait"></p></div>
+  <section class="hero"><div><h1>A fitness band with no screen</h1><p>The Air is a pod 34.8 mm long. It is designed to read heart rate, ECG, skin temperature and movement, and send them to your phone.</p><p class="small">An open design, drawn on a computer. Nobody has built one yet. Scroll to take it apart.</p></div></section>
+  <section><div><h2>The pod</h2><p>34.8 × 16.5 × 8.3 mm, in two printed shells. The steel plates on top are for your finger, during an ECG, and for the charging dock.</p></div></section>
+  <section><div><h2>Lift the shell</h2><p>The battery fills the middle, with the vibration motor beside it in its own cut-out in the board.</p><p class="small">The battery is still a gap in the plan: it has to fit in 3 × 10 × 20 mm with its safety circuit, and we have not found one to buy.</p></div></section>
+  <section><div><h2>38 parts face the battery</h2><p>Each part floats straight above its own pads, joined by a thin line. The positions come from the same file the factory’s placing machine reads.</p></div></section>
+  <section><div><h2>45 parts face your skin</h2><p>Two green, red and infrared light sources sit in the centre, with four light sensors around them. The temperature sensor touches a steel rod that reaches your skin.</p></div></section>
+  <section><div><h2>Everything, in order</h2><p>From the plates your finger touches down to the contacts on your wrist: 83 components, one board, 0.8 mm thick.</p></div></section>
+  <section><div><h2>And back together</h2><p>Turn it around, or pick any single part in the model below.</p><p><a class="btn" href="#explore">Open the 3D model</a></p></div></section>
+</div>
+
+<section class="band white" id="explore">
+  <h2>Find any part</h2>
+  <div class="tools"><div class="seg" role="group" aria-label="Band"><button id="b-air" aria-pressed="true">Air</button><button id="b-standard" aria-pressed="false">Standard</button></div>
+    <label for="apart">Take apart <input id="apart" type="range" min="0" max="100" value="62"></label><label for="cut">Slice through <input id="cut" type="range" min="0" max="100" value="0"></label></div>
+  <div class="lab">
+    <div class="view"><canvas id="c2" aria-label="3D model. Drag to turn it, tap a part to see what it is."></canvas>
+      <div class="cam"><button data-v="angle">Angle</button><button data-v="top">Finger side</button><button data-v="skin">Skin side</button><button data-v="side">Side</button><button data-v="end">End</button><button data-z="1" aria-label="Zoom in">+</button><button data-z="-1" aria-label="Zoom out">−</button></div></div>
+    <div class="list"><div class="card" id="card" aria-live="polite"></div><label for="find" class="hide">Search the parts</label><input id="find" type="search" placeholder="Search: sensor, battery, U3…" autocomplete="off"><ul id="parts"></ul></div>
+  </div>
+</section>
+
+<section class="band blush">
+  <div class="pair"><figure><img src="img/air-finished-skin-side.jpg" alt="The skin side of the Air: green light source, light sensors, temperature rod and two steel contacts" loading="lazy" width="1600" height="1244"></figure>
+  <div><h2>The side that touches you</h2><p>Green light in the middle, light sensors in the two slots beside it. The small dot is the temperature rod. The steel plates at each end pick up the ECG.</p><p class="small">The strap is still to be designed. The pod has a groove all the way round for a strap to grip.</p></div></div>
+</section>
+
+<section class="band white" id="charging">
+  <h2>How it charges</h2>
+  <p>There is no socket on the pod. It has flat steel contacts, and the spring pins are in the dock. Three pins touch it: +5 V, ground and reset.</p>
+  <img class="wide" src="img/air-charging.jpg" alt="Air: three steel plates on the finger side of the pod, and three spring pins in the dock" loading="lazy" width="1600" height="1040">
+  <p>The Air goes in finger side down. The Standard sits skin side down, on three pins next to its sensor window.</p>
+  <img class="wide" src="img/standard-charging.jpg" alt="Standard: three round contacts on the skin side of the pod, and three spring pins in the dock" loading="lazy" width="1600" height="1040">
+</section>
+
+<section class="band grey" id="compare">
+  <h2>Two sizes of the same idea</h2>
+  <img class="wide" src="img/both-finished.jpg" alt="The Standard pod beside the smaller Air pod, both graphite" loading="lazy" width="1600" height="800">
+  <table><thead><tr><th></th><th>Air</th><th>Standard</th></tr></thead><tbody>
+  <tr><th>Body</th><td>34.8 × 16.5 × 8.3 mm</td><td>40 × 26 × 11.1 mm</td></tr>
+  <tr><th>Battery</th><td>None found that fits yet</td><td>250 mAh, easy to buy</td></tr>
+  <tr><th>Battery life, estimated</th><td>4 to 7 days</td><td>19 to 25 days</td></tr>
+  <tr><th>Processor</th><td>nRF54L15</td><td>nRF52840</td></tr>
+  <tr><th>Board</th><td>28.8 × 14 mm, 6 layers</td><td>30.8 × 22 mm, 4 layers</td></tr>
+  <tr><th>Build it</th><td>Later</td><td><b>First</b></td></tr></tbody></table>
+  <div class="pair even"><figure><img src="img/standard-finished.jpg" alt="The Standard pod, finger side" loading="lazy" width="1600" height="1244"></figure><figure><img src="img/standard-finished-skin-side.jpg" alt="The skin side of the Standard band" loading="lazy" width="1600" height="1244"></figure></div>
+</section>
+
+<section class="band ink" id="drawings">
+  <h2>Drawings</h2><p>Front, top, side and end views with sizes, exploded views, and maps naming every component. Select one to open it full size.</p>
+  <div class="sheets" id="sheets"></div>
+</section>
+
+<section class="band white" id="make">
+  <h2>Make one yourself</h2>
+  <p class="warn">Do not order parts yet. Nothing here has been built or tested, and the Standard band’s radio module must be measured against the print sheet first. This is not a medical device.</p>
+  <ul class="links" id="links"></ul>
+</section>
+</main>
+<footer class="band coral"><h2>Thank you, loop0</h2><p>Much of the firmware builds on <a href="https://github.com/Het-Bhavsar/loop0">loop0</a>, an open screenless band by Het Bhavsar. The boards, cases and docks are our own. This is a separate project that loop0 has not reviewed or endorsed.</p><p>Our own work is under the MIT licence. Much of the firmware is Apache-2.0: see <a href="https://github.com/adityaseshasai-samineni/screenless-fitness-band#licences">the full list</a>.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -180,7 +180,7 @@ save(dock, 'dock')
 
 # ---- assembly
 board = import_step(os.path.join(H, '../../air/fab/air.step'))
-board = Pos(0, 0, ZP0) * board
+board = Pos(-130, 100, ZP0) * board               # KiCad point (130, 100) is the middle of the case
 kids = [copy for copy in (bottom, top)]
 kids[0].label, kids[1].label = 'shell_bottom', 'shell_top'
 kids.append(board); board.label = 'routed_board'
