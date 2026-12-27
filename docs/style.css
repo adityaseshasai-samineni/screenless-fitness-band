@@ -34,12 +34,14 @@ input[type=range]{accent-color:var(--coral);width:clamp(120px,16vw,220px);height
 table{width:100%;border-collapse:collapse;margin-bottom:32px;font-size:18px}th,td{text-align:start;padding:12px 12px 12px 0;border-bottom:1px solid #c9c7c0;vertical-align:top}thead th{font-size:22px}tbody th{font-weight:400;color:var(--mute)}
 .even img{height:100%;aspect-ratio:4/3;object-fit:cover}
 .sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}.sheets a{text-decoration:none;display:block}.sheets img{background:#fff;border-radius:10px;aspect-ratio:1.42;object-fit:contain;width:100%;margin-bottom:8px}
+.wires{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}.leaf{display:flex;flex-direction:column;gap:6px}.leaf button{text-align:start;border-radius:10px;background:none}.leaf button:hover{background:#dddbd4}.leaf [aria-pressed=true],.tools>[aria-pressed=true]{background:var(--ink)!important;color:#fff}.tools>button{background:#fff}
+.paper{overflow:auto;aspect-ratio:3307/2339;background:#f5f4ef;border-radius:10px;cursor:zoom-in;overscroll-behavior:auto}.paper img{width:100%}.paper.big{cursor:grab}.paper.big img{width:max(250%,1700px);max-width:none}figcaption a{margin-inline-end:18px;color:var(--ink);display:inline-block;padding:8px 0}
 .warn{background:#fdeae7;border-radius:14px;padding:16px 18px;max-width:80ch!important;margin-inline:0!important}
 @media(min-width:1330px){.warn{margin-inline:auto!important;max-width:1240px!important}}
 .links{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:4px 32px}.links a{display:block;padding:14px 0;border-bottom:1px solid #d6d8e0;text-decoration:none}.links b{display:block;font-size:20px;font-weight:600;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:4px}
 @media(max-width:860px){
  .story>section{align-items:flex-end;padding-bottom:20px;min-height:130vh}.story>section.hero{padding-bottom:28px}.story>section>div,.hero>div{width:100%!important;background:rgba(255,248,245,.94);border-radius:18px;padding:18px 18px 4px}
  .story>section.hero>div{background:none;padding:0}#still{right:50%;transform:translate(50%,0);top:70px;width:min(96vw,62vh)}h1{font-size:clamp(32px,9vw,44px)}
- .lab{grid-template-columns:minmax(0,1fr);height:auto}.view{height:62vh}.list{height:480px}.pair{grid-template-columns:minmax(0,1fr)}table{font-size:15px}thead th{font-size:18px}.logo{display:none}.tags{font-size:13px}}
+ .lab{grid-template-columns:minmax(0,1fr);height:auto}.view{height:62vh}.list{height:480px}.pair{grid-template-columns:minmax(0,1fr)}table{font-size:15px}thead th{font-size:18px}.logo{display:none}.wires{grid-template-columns:minmax(0,1fr)}.leaf{flex-flow:row wrap}.leaf button{background:#fff;padding:0 13px}.tags{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .hero .small{color:var(--ink)}

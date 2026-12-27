@@ -43,7 +43,7 @@ The pictures are computer renders: no band has been built. The scripts that draw
 
 Chips without a 3D model (radio module, light-sensor chip, charger and others) show as bare pads.
 
-**Schematic:** [PDF, all pages](standard/schematic.pdf) · [overview](standard/images/schematic/1-overview.png) · [power](standard/images/schematic/2-power.png) · [processor](standard/images/schematic/3-mcu.png) · [optical and ECG](standard/images/schematic/4-optical.png) · [sensors](standard/images/schematic/5-sensors.png) · [memory](standard/images/schematic/6-memory.png) · [LED, motor, reset](standard/images/schematic/7-ui.png)
+**Schematic:** [view it on the web page](https://adityaseshasai-samineni.github.io/screenless-fitness-band/#schematics) · [PDF, all pages](standard/schematic.pdf) · [overview](standard/images/schematic/1-overview.png) · [power](standard/images/schematic/2-power.png) · [processor](standard/images/schematic/3-mcu.png) · [optical and ECG](standard/images/schematic/4-optical.png) · [sensors](standard/images/schematic/5-sensors.png) · [memory](standard/images/schematic/6-memory.png) · [LED, motor, reset](standard/images/schematic/7-ui.png)
 
 ![Copper layers](standard/images/copper_layers.png)
 
@@ -71,7 +71,7 @@ More: [board in the case](standard/case-images/view_board_plan.png) · [skin sid
 |---|---|
 | ![Battery side](air/images/board_top.png) | ![Skin side](air/images/board_bottom.png) |
 
-**Schematic:** [PDF, all pages](air/schematic.pdf) · [overview](air/images/schematic/1-overview.png) · [power](air/images/schematic/2-power.png) · [processor](air/images/schematic/3-mcu.png) · [optical and ECG](air/images/schematic/4-optical.png) · [sensors](air/images/schematic/5-sensors.png) · [memory](air/images/schematic/6-memory.png) · [LED, motor](air/images/schematic/7-ui.png)
+**Schematic:** [view it on the web page](https://adityaseshasai-samineni.github.io/screenless-fitness-band/#schematics) · [PDF, all pages](air/schematic.pdf) · [overview](air/images/schematic/1-overview.png) · [power](air/images/schematic/2-power.png) · [processor](air/images/schematic/3-mcu.png) · [optical and ECG](air/images/schematic/4-optical.png) · [sensors](air/images/schematic/5-sensors.png) · [memory](air/images/schematic/6-memory.png) · [LED, motor](air/images/schematic/7-ui.png)
 
 ![Copper layers](air/images/copper_layers.png)
 ![Wiring map](air/images/wiring_map.png)
@@ -133,6 +133,10 @@ These parts have their own licences, which still apply:
 
 ## Opening the boards
 Use KiCad 10: open `standard/band.kicad_pro` or `air/air.kicad_pro`.
+
+**Design notes:** [electrical design](standard/DESIGN.md) (pins, supplies, values, risks) and the [battery-life calculator](standard/power_budget.py) (needs `numpy`); board notes for the [Standard](standard/LAYOUT.md) and the [Air](air/LAYOUT.md).
+
+**Folder names in older notes and code comments.** The files were copied here from a working folder with other names: `band-hw/DESIGN.md` is `standard/DESIGN.md`, `band-hw/kicad` is `standard`, `band-hw/kicad-air` is `air`, `band-mech` is `case`, and `band-fw/app` is `firmware/app`. Anything under `work`, `bak` or `gen` is scratch work, a backup or a helper script and is not in this repo; nor are the size study and the makers' datasheets.
 
 `fab/` in each folder has the Gerber zip, parts list, part positions and a 3D (STEP) board. **Before ordering**, read `LAYOUT.md` in that folder. Order 0.8 mm boards with filled and capped vias, and compare every chip's pin 1 with the factory's preview. The standard board's radio module pads were corrected on 27 Dec 2026 to the maker's printed numbers: lay a real module on the full-size [print sheet](standard/module-check/module_check_A4.pdf) before paying for boards. KiCad shows 4 expected warnings for that module's unused pins 33 to 36, which have no pads on purpose.
 

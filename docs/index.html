@@ -12,7 +12,7 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 </head>
 <body>
-<header><a href="#top" class="logo">Screenless band</a><nav><a href="#explore">3D model</a><a href="#compare">Two sizes</a><a href="#drawings">Drawings</a><a href="#make">Make it</a><a href="https://github.com/adityaseshasai-samineni/screenless-fitness-band">GitHub</a></nav></header>
+<header><a href="#top" class="logo">Screenless band</a><nav><a href="#explore">3D model</a><a href="#compare">Two sizes</a><a href="#drawings">Drawings</a><a href="#schematics">Schematics</a><a href="#make">Make it</a><a href="https://github.com/adityaseshasai-samineni/screenless-fitness-band">GitHub</a></nav></header>
 <main id="top">
 <div class="story" id="story">
   <div class="stage"><canvas id="c1" aria-label="3D model of the Air band. Drag sideways to turn it."></canvas><div class="tags" id="t1" aria-hidden="true"></div><img id="still" src="img/air-finished-cut.webp" alt="The Air: a small graphite pod with four steel plates on top"><p class="wait" id="wait"></p></div>
@@ -65,6 +65,13 @@
 <section class="band ink" id="drawings">
   <h2>Drawings</h2><p>Front, top, side and end views with sizes, exploded views, and maps naming every component. Select one to open it full size.</p>
   <div class="sheets" id="sheets"></div>
+</section>
+
+<section class="band grey" id="schematics">
+  <h2>Schematics</h2><p>How every part is wired, on seven sheets for each band. Pins that carry the same name are connected, even from one sheet to another.</p>
+  <div class="tools"><div class="seg" role="group" aria-label="Band"><button id="w-air" aria-pressed="true">Air</button><button id="w-standard" aria-pressed="false">Standard</button></div><button id="w-zoom" aria-pressed="false">Zoom in</button></div>
+  <div class="wires"><div class="leaf" id="leaf" role="group" aria-label="Sheet"></div>
+    <figure><div class="paper" id="paper" tabindex="0" role="region" aria-label="Schematic sheet"><img id="wire" alt="" width="3307" height="2339" loading="lazy"></div><figcaption id="wnote" aria-live="polite"></figcaption></figure></div>
 </section>
 
 <section class="band white" id="make">

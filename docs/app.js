@@ -7,8 +7,27 @@ const mk = (t, a = {}, ...k) => { const e = document.createElement(t); Object.as
 $('#sheets').append(...SHEETS.map(([f, t]) => mk('a', { href: `${FILE}cad/${f}.png` }, mk('img', { src: `img/${f}.webp`, alt: '', loading: 'lazy' }), t)));
 $('#links').append(...[['make_it_real.md', 'Every component', 'The full shopping and making list'], ['ASSEMBLY.md', 'Putting it together', 'Step by step, for a first-timer'], ['standard/quote', 'Board factory files', 'Gerbers, parts and positions, ready to quote'], ['case/print', 'Cases to print', 'STL and STEP files for both bands'], ['cad', '3D assemblies and drawings', 'STEP files, metal parts, PDFs'], ['firmware', 'Firmware', 'Source code. It has never run on a real chip']].map(([f, t, d]) => mk('li', {}, mk('a', { href: (f.endsWith('.md') ? FILE : REPO + 'tree/main/') + f }, mk('b', { textContent: t }), d))));
 
+// schematics: one sheet at a time; click or the button zooms, dragging moves it
+{
+  const LEAF = [['1-overview', 'Overview', '', 'The six other sheets, and the supply voltages they share.'], ['2-power', 'Power', '-power', 'Charging contacts, battery, and the nPM1300 chip that charges it and makes the supply voltages.'],
+    ['3-mcu', 'Processor', '-mcu', { air: 'The nRF54L15 processor and Bluetooth module, with its programming pads.', standard: 'The nRF52840 processor and Bluetooth module, with its programming pads.' }],
+    ['4-optical', 'Light and ECG', '-optical', 'The ADPD4101 sensor chip, two LED packages, four light sensors and the three ECG contacts.'], ['5-sensors', 'Motion, temperature', '-sensors', 'The BMI270 motion sensor and the TMP117 temperature sensor.'],
+    ['6-memory', 'Memory', '-memory', { air: 'The W25Q64JW, 8 MB, for recordings.', standard: 'The W25Q128JW, 16 MB, for recordings.' }], ['7-ui', 'Light and motor', '-ui', { air: 'The status light, the vibration motor and its switch.', standard: 'The status light, the vibration motor and the dock reset.' }]];
+  let who = 'air', leaf = 1; const paper = $('#paper'), img = $('#wire'), big = (on, x = .5, y = .5) => { paper.classList.toggle('big', on); $('#w-zoom').setAttribute('aria-pressed', on); $('#w-zoom').textContent = on ? 'Zoom out' : 'Zoom in'; paper.scrollTo(x * img.offsetWidth - paper.clientWidth / 2, y * img.offsetHeight - paper.clientHeight / 2); };
+  const show = () => { const [f, name, tail, say] = LEAF[leaf], d = `${FILE}${who}/`, title = who === 'air' ? 'Air' : 'Standard'; img.src = `img/schematic-${who}-${f}.webp`; img.alt = `${title} schematic: ${name}`;
+    for (const k of ['air', 'standard']) $('#w-' + k).setAttribute('aria-pressed', k === who); [...$('#leaf').children].forEach((b, i) => b.setAttribute('aria-pressed', i === leaf));
+    $('#wnote').replaceChildren(mk('p', { textContent: say[who] || say }), mk('a', { href: `${d}images/schematic/${who === 'air' ? 'air' : 'band'}${tail}.svg` }, 'This sheet, full size'), mk('a', { href: d + 'schematic.pdf' }, 'All seven sheets, PDF'), mk('a', { href: REPO + 'tree/main/' + who }, 'KiCad files')); };
+  $('#leaf').append(...LEAF.map(([, n], i) => mk('button', { textContent: n, onclick: () => { leaf = i; big(false); show(); } })));
+  for (const k of ['air', 'standard']) $('#w-' + k).onclick = () => { who = k; show(); };
+  $('#w-zoom').onclick = () => big(!paper.classList.contains('big')); let grab = null;
+  paper.onpointerdown = e => { grab = { x: e.clientX, y: e.clientY, l: paper.scrollLeft, t: paper.scrollTop, moved: false }; };
+  paper.onpointermove = e => { if (!grab || e.pointerType !== 'mouse' || !e.buttons) return; const x = e.clientX - grab.x, y = e.clientY - grab.y; if (Math.hypot(x, y) > 4) grab.moved = true; paper.scrollLeft = grab.l - x; paper.scrollTop = grab.t - y; };
+  img.ondragstart = () => false; img.onclick = e => { if (grab?.moved) return; const b = img.getBoundingClientRect(); big(!paper.classList.contains('big'), (e.clientX - b.x) / b.width, (e.clientY - b.y) / b.height); }; show();
+}
+
 const say = p => { $('#wait').textContent = p < 1 ? `Loading the 3D model, ${Math.round(p * 100)}%` : ''; };
-const quit = e => { console.error(e); $('#wait').textContent = 'The 3D model could not load here. The drawings below show the same thing.'; };
+const quit = e => { console.error(e); $('#wait').textContent = 'The 3D model could not load here. The drawings below show the same thing.';
+  $('#explore .tools')?.remove(); $('#explore .lab')?.replaceWith(mk('p', { textContent: 'The model needs 3D graphics, which this browser does not offer. This drawing names every layer.' }), mk('a', { href: `${FILE}cad/air-exploded.png` }, mk('img', { className: 'wide', src: 'img/air-exploded.webp', alt: 'The Air taken apart, with every layer named' }))); };
 
 (async () => {
   const { Stage, APART } = await import('./band3d.js');

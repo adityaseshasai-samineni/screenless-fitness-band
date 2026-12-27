@@ -1,4 +1,4 @@
-"""Shrinks the pictures in cad/ for the web page in docs/. Run after render.py, air.py, standard.py and boards.py."""
+"""Shrinks the pictures in cad/, and the schematic sheets, for the web page in docs/. Run after render.py, air.py, standard.py and boards.py."""
 import os
 from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__)); O = os.path.join(H, "..", "docs", "img")
@@ -8,6 +8,10 @@ for n in ("air-charging", "standard-charging", "air-exploded", "air-case-sizes",
     i = Image.open(os.path.join(H, n + ".png")).convert("RGB"); i.thumbnail((900, 900), Image.LANCZOS); i.save(os.path.join(O, n + ".webp"), quality=84)
 for n in ("air-charging", "standard-charging"):
     i = Image.open(os.path.join(H, n + ".png")).convert("RGB"); i.thumbnail((1600, 1600), Image.LANCZOS); i.save(os.path.join(O, n + ".jpg"), quality=88, optimize=True, progressive=True)
+for b in ("air", "standard"):  # the schematics keep their full size and stay exact
+    d = os.path.join(H, "..", b, "images", "schematic")
+    for n in sorted(os.listdir(d)):
+        if n.endswith(".png"): Image.open(os.path.join(d, n)).convert("RGB").save(os.path.join(O, f"schematic-{b}-{n[:-4]}.webp"), lossless=True, method=4)
 for f in os.listdir(O):
     if f.endswith("-cut.webp") and f != "air-finished-cut.webp": os.remove(os.path.join(O, f))
 print(sorted(os.listdir(O)))
