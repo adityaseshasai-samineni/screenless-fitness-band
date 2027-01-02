@@ -1,6 +1,6 @@
 """Writes ../make_it_real.md: every component of both bands. The board tables come from the factory files. Run: python cad/make_it_real.py"""
 import os, boards
-S, ns = boards.tables("standard"); A, na = boards.tables("air"); assert ns == na == 83
+S, ns = boards.tables("standard"); A, na = boards.tables("air"); assert ns == na == 85
 T = f"""# Make it real: everything both bands are made of
 
 Every component, where it goes, and which file to hand to which maker. Written 27 December 2026.
@@ -14,8 +14,8 @@ Every component, where it goes, and which file to hand to which maker. Written 2
 **See it first:** [interactive 3D model](https://adityaseshasai-samineni.github.io/screenless-fitness-band/#explore) · [Standard, every layer](cad/standard-exploded.png) · [Air, every layer](cad/air-exploded.png)
 
 - [Files for each maker](#files-for-each-maker)
-- [Standard band](#standard-band): [board](#1-parts-on-the-board-83) · [added by hand](#2-parts-you-add-by-hand) · [made to order](#3-parts-made-to-order) · [dock](#4-charging-dock)
-- [Air](#air-on-hold): [board](#1-parts-on-the-air-board-83) · [added by hand](#2-parts-you-add-by-hand-air) · [made to order](#3-parts-made-to-order-air) · [dock](#4-charging-dock-air)
+- [Standard band](#standard-band): [board](#1-parts-on-the-board-85) · [added by hand](#2-parts-you-add-by-hand) · [made to order](#3-parts-made-to-order) · [dock](#4-charging-dock)
+- [Air](#air-on-hold): [board](#1-parts-on-the-air-board-85) · [added by hand](#2-parts-you-add-by-hand-air) · [made to order](#3-parts-made-to-order-air) · [dock](#4-charging-dock-air)
 - [Tools](#tools) · [What is not finished](#what-is-not-finished)
 
 ## Files for each maker
@@ -36,7 +36,7 @@ Step-by-step building guide: [ASSEMBLY.md](ASSEMBLY.md). Stock, prices and board
 
 40 x 26 x 11.1 mm, 47.2 mm long with the strap lugs.
 
-## 1. Parts on the board (83)
+## 1. Parts on the board (85)
 
 The factory solders all of these. "Buy separately" means JLCPCB did not stock it: buy it and send it to them, or ask them to source it.
 
@@ -95,7 +95,7 @@ Leave empty: C15, R5, R6, R9.
 
 34.8 x 16.5 x 8.3 mm.
 
-## 1. Parts on the Air board (83)
+## 1. Parts on the Air board (85)
 
 "To be picked" means the value is fixed but no exact factory part has been chosen yet.
 

@@ -25,7 +25,7 @@ Python with build123d, numpy, matplotlib and pillow, plus g++. In this order:
 python case/air/shell.py
 python cad/standard.py && python cad/air.py && python cad/boards.py
 python cad/web.py          # models for the web page
-python cad/audit.py        # are all 83 parts there, in place, and do the charging pins meet the right pads?
+python cad/audit.py        # are all 85 parts there, in place, and do the charging pins meet the right pads?
 python cad/render.py       # about 10 minutes; add --quick for a draft
 python cad/web_images.py && python cad/make_it_real.py
 ```

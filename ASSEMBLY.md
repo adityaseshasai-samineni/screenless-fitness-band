@@ -14,8 +14,8 @@
 **Build the standard one first.**
 
 ## What to send the factory (when we decide to order)
-- Standard: `standard/fab/band_gerber_jlc.zip`, `band_bom_full.csv`, `band_cpl_full.csv` (83 parts, both faces).
-- Air: `air/fab/air_gerber_jlc.zip`, `air_bom_jlc.csv`, `air_cpl_jlc.csv` (83 parts).
+- Standard: `standard/fab/band_gerber_jlc.zip`, `band_bom_full.csv`, `band_cpl_full.csv` (85 parts, both faces).
+- Air: `air/fab/air_gerber_jlc.zip`, `air_bom_jlc.csv`, `air_cpl_jlc.csv` (85 parts).
 - Tell them: board 0.8 mm thick, vias in pads filled and capped, two-sided assembly.
 - Some parts are not in their stock (radio module, light-sensor chip, power chip and others: the empty "LCSC" cells). They must source them or you post them.
 - They show a preview picture before building. **Do not approve it before we have compared every chip's pin-1 corner with `fab/*_top.png` and `*_bottom.png`.** Rotation mistakes are common.

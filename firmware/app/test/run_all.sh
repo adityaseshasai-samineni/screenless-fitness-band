@@ -3,6 +3,7 @@
 # Nothing here runs on silicon or on Zephyr: see README.md for the Zephyr builds.
 cd "$(dirname "$0")/.." || exit 1
 B=${TMPDIR:-/tmp}/bandtest
+Z=${ZEPHYR_BASE:-../zephyr} # the board tests need Bosch's BMI270 file from a Zephyr tree
 mkdir -p "$B"
 CF="-std=c11 -D_GNU_SOURCE -Wall -Wextra -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -Wno-unused-function -DHR_NCH=2"
 INC="-Ilib/loop0 -Ilib/hr -Ilib/arm_math -Ilib/nsx-physiokit/includes-api -Idrivers -Isrc"
@@ -20,10 +21,11 @@ VB="-DADPD_PULSES=8 -DADPD_BURSTS=2 -DADPD_FLOAT_LED_WIDTH=20 -DADPD_FLOAT_TOTAL
 build driver_b test/test_adpd4101.c drivers/adpd4101.c $VB &
 build front_b test/test_front.c drivers/adpd4101.c src/front.c $VB &
 build front test/test_front.c drivers/adpd4101.c src/front.c &
-build board test/test_board.c src/board.c drivers/bmi270.c drivers/tmp117.c drivers/npm1300.c drivers/haptic.c -I../zephyr/drivers &
-build board_b test/test_board.c src/board.c drivers/bmi270.c drivers/tmp117.c drivers/npm1300.c drivers/haptic.c -I../zephyr/drivers -DHAPTIC_MAX_DUTY=50 &
+build board test/test_board.c src/board.c drivers/bmi270.c drivers/tmp117.c drivers/npm1300.c drivers/haptic.c -I"$Z"/drivers &
+build board_b test/test_board.c src/board.c drivers/bmi270.c drivers/tmp117.c drivers/npm1300.c drivers/haptic.c -I"$Z"/drivers -DHAPTIC_MAX_DUTY=50 &
 build quiet test/test_quiet.c &
 build guard test/test_guard.c src/guard.c &
+build ble test/test_ble.c src/ble_policy.c &
 build core test/test_core.c lib/loop0/lp0_core.c lib/loop0/lp0_raw.c &
 build rawlog test/test_raw.c src/nor.c lib/loop0/lp0_core.c lib/loop0/lp0_raw.c &
 build health test/test_health.c lib/loop0/lp0_health.c lib/loop0/lp0_core.c lib/loop0/lp0_raw.c lib/hr/hr.c $LIBPK &
@@ -38,7 +40,7 @@ build recording test/test_recording.c $ENG &
 } &
 wait
 fail=0
-for t in hr driver driver_b front front_b board board_b quiet guard core rawlog health band recording vendor sdk; do
+for t in hr driver driver_b front front_b board board_b quiet guard ble core rawlog health band recording vendor sdk; do
     [ -f "$B/$t.rc" ] || continue
     if [ "$(cat "$B/$t.rc")" = 0 ]; then
         echo "PASS $t"

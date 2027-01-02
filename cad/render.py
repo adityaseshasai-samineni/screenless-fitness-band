@@ -54,14 +54,14 @@ def shoot(name, items, eye, at, fov, w, h, bg, spp, ground=None, up=(0, 0, 1), o
 LEDG = mat("#22e060", kind=3, emit=2.2); RESIN = mat("#dfe6e8", .08, 0, 1); EPOXY = mat("#1d1f22", .3)
 PCOL = dict(ceramic=mat("#b08a5e", .5), black=mat("#1a1a1c", .45), coil=mat("#4a4c50", .5), chip=CHIP, sensor=mat("#2a2320", .15), led=LEDG, metal=GOLD, shield=SILVER)
 def electronics(which):
-    """all 83 fitted parts as (ref, triangles, material), from the checked web model"""
+    """all 85 fitted parts as (ref, triangles, material), from the checked web model"""
     import json
     d = os.path.join(HERE, "..", "docs", "models", which); J = json.load(open(d + ".json")); B = open(d + ".bin", "rb").read(); out = []
     for p in J["parts"]:
         if not p.get("side"): continue
         P = np.frombuffer(B, "<i2", p["v"] * 4, p["p"]).reshape(-1, 4)[:, :3] / J["scale"]; N = np.frombuffer(B, "i1", p["v"] * 4, p["nr"]).reshape(-1, 4)[:, :3] / 127; I = np.frombuffer(B, "<u4" if p["wide"] else "<u2", p["n"], p["i"])
         for a, n, m in p["groups"]: k = I[a:a + n]; out.append((p["id"], np.concatenate([P[k].reshape(-1, 9), N[k].reshape(-1, 9), np.zeros((n // 3, 6))], 1), PCOL["chip" if p["id"] == "LED1" else m]))
-    assert len({o[0] for o in out}) == 83; return out
+    assert len({o[0] for o in out}) == 85; return out
 
 def standard():
     import standard as S
@@ -139,7 +139,7 @@ if want("standard-exploded"):
     label(img, "standard-exploded", "Standard band: every layer", "Finger side at the top, skin side at the bottom. Computer model; nothing has been built yet.", [
         ((-8, 0, 11 + Z["finger"]), "R", "Finger contact, 316L steel (E2)"), ((14, -13, 7 + Z["shell"]), "R", "Top shell, printed,\nlugs for a 20 mm strap"), ((8, -10.2, 7 + Z["bat"]), "R", "Battery: LiPo 502030, 250 mAh"),
         ((-12.5, -4, 2.3 + Z["motor"]), "L", "Motor VC0825B002F, 8 x 2.5 mm"), ((8, -5, 4.2 + Z["board"]), "R", "U1 radio module YJ-18039:\nprocessor (nRF52840), Bluetooth"), ((-9.8, -8, 3.2 + Z["board"]), "L", "U7 memory W25Q128JW"),
-        ((2, -11, 2 + Z["board"]), "L", "Circuit board with 83 parts; LEDs\nand light sensors are underneath"), ((14, -11.7, .8 + Z["ring"]), "R", "O-ring cord, 0.9 mm"), ((14, -13, .5 + Z["cover"]), "R", "Bottom cover, printed"), ((6, -5, .3 + Z["win"]), "R", "Two clear windows, printed"),
+        ((2, -11, 2 + Z["board"]), "L", "Circuit board with 85 parts; LEDs\nand light sensors are underneath"), ((14, -11.7, .8 + Z["ring"]), "R", "O-ring cord, 0.9 mm"), ((14, -13, .5 + Z["cover"]), "R", "Bottom cover, printed"), ((6, -5, .3 + Z["win"]), "R", "Two clear windows, printed"),
         ((-12.1, -6.8, .9 + Z["metal"]), "L", "2 skin contacts, 316L steel (E1, E3)"), ((0, 8, .6 + Z["metal"]), "R", "Temperature slug, copper"), ((9.5, -1.25, .9 + Z["metal"]), "R", "3 dock pins, steel:\n+5 V, GND, RESET"), ((-17.4, -10.4, 2 + Z["screw"]), "L", "2 screws, M1.4")], ortho(eye, at, (0, 0, 1), size, w, h))
 if want("air-exploded"):
     peb, tree = air(True); Zk = lambda l: -32 if l in ("contact_E1", "contact_E3", "glue") else -22 if l == "fill" else 44 if l == "fill_top" else 52 if l[:7] == "contact" else -22 if l == "temp_slug" else -12 if l == "shell_bottom" else 36 if l == "shell_top" else 21 if l[:4] == "cell" else 11 if l == "motor" else 2
@@ -147,7 +147,7 @@ if want("air-exploded"):
     img = shoot("air-exploded", it, eye, at, size, w, h, "#f3f2ef", 200, None, ortho=1); w, h = img.size
     label(img, "air-exploded", "Air-size band: every layer", "Finger and charging side at the top, skin side at the bottom. On hold: no battery found yet. Nothing has been built.", [
         ((-6.1, -1.5, 8.2 + 52), "L", "E2 finger contact, 316L"), ((-1.9, 0, 8 + 52), "L", "RESET plate"), ((.35, -.6, 8.3 + 52), "R", "Charge plate, +5 V"), ((3.65, -.6, 8.2 + 52), "R", "Charge plate, GND"), ((-6.9, 5.3, 7.5 + 44), "L", "Clear window, status light"), ((10, -7.5, 5.5 + 36), "R", "Top shell, printed"),
-        ((3, -5, 5 + 21), "R", "Battery space: 3 x 10 x 20 mm,\nprotection board included"), ((-11.3, -3, 3 + 11), "L", "Motor LCM0720A3134F, 7 mm"), ((1.8, -4.5, 3.3 + 2), "R", "U2 power chip nPM1300"), ((-4, -7, 2.4 + 2), "L", "Circuit board with 83 parts; U1 radio\nmodule, LEDs and sensors are underneath"),
+        ((3, -5, 5 + 21), "R", "Battery space: 3 x 10 x 20 mm,\nprotection board included"), ((-11.3, -3, 3 + 11), "L", "Motor LCM0720A3134F, 7 mm"), ((1.8, -4.5, 3.3 + 2), "R", "U2 power chip nPM1300"), ((-4, -7, 2.4 + 2), "L", "Circuit board with 85 parts; U1 radio\nmodule, LEDs and sensors are underneath"),
         ((10, -7.5, 1.5 - 12), "R", "Bottom shell, printed"), ((-4.25, 0, .4 - 22), "L", "Temperature rod, 316L"), ((2.3, -3.3, .4 - 22), "R", "Clear resin, poured into\nthe three light openings"), ((-11, -2.7, .1 - 32), "L", "E1 skin contact, 316L"), ((-11.8, -4.6, .4 - 32), "L", "Epoxy, seals the wire slot"), ((5.4, -3.4, .1 - 32), "R", "E3 skin contact, 316L")], ortho(eye, at, (0, 0, 1), size, w, h))
 
 # ---------------------------------------------------------------- charging: the contacts on the pod beside the spring pins in the dock

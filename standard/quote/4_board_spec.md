@@ -9,13 +9,13 @@
 | Copper | 1 oz outside; inside weight as standard, please state it |
 | Finish | ENIG |
 | Smallest track | 0.095 mm (design rule 0.09 mm track and space) |
-| Vias | 323 through vias, all 0.15 mm drill; pads 0.30 mm (314) and 0.25 mm (9) |
+| Vias | 327 through vias, all 0.15 mm drill; pads 0.30 mm (318) and 0.25 mm (9) |
 | **Via-in-pad** | **Yes, under the fine-pitch chips. Vias epoxy-filled and capped (plated over)** |
 | Mask / print | green / white |
 | Impedance control | none |
 | Bare boards | 5 |
 | Assembled boards | 2 |
-| Assembly | both sides: 23 parts on top, 60 on the bottom, 83 in total |
+| Assembly | both sides: 23 parts on top, 62 on the bottom, 85 in total |
 
 ## Parts that need care
 - **U3** ADPD4101: WLCSP, 33 balls, 0.4 mm pitch, bottom side. X-ray, please.

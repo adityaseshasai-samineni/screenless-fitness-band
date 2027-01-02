@@ -73,3 +73,11 @@ Schematic changes: ../DESIGN.md note at the top (LED cutoff Q2A/R25/R26, dock re
 - SW2 (pin 5) of the nPM1300 was tied to GND. Nordic's reference circuits (PS v1.1 Fig. 56, 57) leave it open when BUCK2 is unused. It did nothing while BUCK2 stays off (VSET2 is grounded), but turning BUCK2 on in software would have shorted VSYS to GND. Now unconnected.
 - One short track removed.
 - ERC 0; DRC 0 violations, 0 unconnected, the 4 expected parity warnings; every net one cluster. Parts list and placement file unchanged. Backup: `band-hw/kicad/work/bak/pre_sw2_2026-12-27/`.
+
+## ECG resistors and infrared LED pins, 2 Jan 2027
+- R14, R16: 499 k -> 680 k, same 0402 pads (fault current 8.2 uA at 5.5 V, was 11.1).
+- New R29 (130.9, 95.4) and R30 (134.9, 95.4), 680 k 0402, skin side: LED3A and LED4A to GND, so an unlit infrared LED cannot lift the ADPD4101 pin above 3.6 V. Reasons: DESIGN.md, note at the top.
+- Only added copper: 45 short track pieces and 4 vias. No older part, pad, track or via moved. Vias 327 (318 x 0.30, 9 x 0.25). Parts 85 (23 top, 62 bottom).
+- ERC 0; DRC 0 violations, 0 unconnected, the 4 expected parity warnings (U1 pins 33-36); every net one cluster; same-layer coupling unchanged (4.1 mm), adjacent-layer 20.6 mm (was 18.0): the new LED4A track crosses PD1_A (1.2 mm) and LO_E3 (1.4 mm) one layer away; case COLLISIONS none.
+- R30 was first placed at (140.4, 100.95). That put its GND pad on the dock contact pad J1.2, which DRC does not report because both are GND. Moved; the nearest pad of another part is now 0.86 mm away for both resistors.
+- Scripts: `band-hw/work_audit/` (place2.py, route.py, addbleed.py, chk.sh). Backup: `band-hw/kicad/work/bak/pre_ecg_led_2027-01-02/`.

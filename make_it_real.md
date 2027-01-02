@@ -11,8 +11,8 @@ Every component, where it goes, and which file to hand to which maker. Written 2
 **See it first:** [interactive 3D model](https://adityaseshasai-samineni.github.io/screenless-fitness-band/#explore) · [Standard, every layer](cad/standard-exploded.png) · [Air, every layer](cad/air-exploded.png)
 
 - [Files for each maker](#files-for-each-maker)
-- [Standard band](#standard-band): [board](#1-parts-on-the-board-83) · [added by hand](#2-parts-you-add-by-hand) · [made to order](#3-parts-made-to-order) · [dock](#4-charging-dock)
-- [Air](#air-on-hold): [board](#1-parts-on-the-air-board-83) · [added by hand](#2-parts-you-add-by-hand-air) · [made to order](#3-parts-made-to-order-air) · [dock](#4-charging-dock-air)
+- [Standard band](#standard-band): [board](#1-parts-on-the-board-85) · [added by hand](#2-parts-you-add-by-hand) · [made to order](#3-parts-made-to-order) · [dock](#4-charging-dock)
+- [Air](#air-on-hold): [board](#1-parts-on-the-air-board-85) · [added by hand](#2-parts-you-add-by-hand-air) · [made to order](#3-parts-made-to-order-air) · [dock](#4-charging-dock-air)
 - [Tools](#tools) · [What is not finished](#what-is-not-finished)
 
 ## Files for each maker
@@ -33,7 +33,7 @@ Step-by-step building guide: [ASSEMBLY.md](ASSEMBLY.md). Stock, prices and board
 
 40 x 26 x 11.1 mm, 47.2 mm long with the strap lugs.
 
-## 1. Parts on the board (83)
+## 1. Parts on the board (85)
 
 The factory solders all of these. "Buy separately" means JLCPCB did not stock it: buy it and send it to them, or ask them to source it.
 
@@ -61,7 +61,7 @@ The factory solders all of these. "Buy separately" means JLCPCB did not stock it
 | R3, R4, R7, R8 | 4 | 0402WGF2201TCE | 0402 | Resistor 2.2k | C25879 |
 | R10 | 1 | 0402WGF2262TCE | 0402 | Resistor 22.6k 1% | C26960 |
 | R11, R12, R13, R23, R26, R28 | 6 | 0402WGF1003TCE | 0402 | Resistor 100k | C25741 |
-| R14, R16 | 2 | 0402WGF4993TCE | 0402 | Resistor 499k | C25793 |
+| R14, R16, R29, R30 | 4 | 0402WGF6803TCE | 0402 | Resistor 680k | C4131 |
 | R15, R17, R18 | 3 | 0402WGF2492TCE | 0402 | Resistor 24.9k | C25874 |
 | R19, R20, R21, R25 | 4 | 0402WGF1002TCE | 0402 | Resistor 10k | C25744 |
 | R22 | 1 | 0402WGF1000TCE | 0402 | Resistor 100R | C25076 |
@@ -128,7 +128,7 @@ Leave empty: C15, R5, R6, R9.
 
 34.8 x 16.5 x 8.3 mm.
 
-## 1. Parts on the Air board (83)
+## 1. Parts on the Air board (85)
 
 "To be picked" means the value is fixed but no exact factory part has been chosen yet.
 
@@ -159,7 +159,7 @@ Leave empty: C15, R5, R6, R9.
 | R3, R4, R5, R6 | 4 | 2.2k | 0201 | Resistor 2.2k | to be picked |
 | R7 | 1 | 22.6k 1% (4.0V) | 0201 | Resistor 22.6k 1% | C423658 |
 | R8, R18, R20, R22 | 4 | 100k | 0201 | Resistor 100k | to be picked |
-| R9, R11 | 2 | 499k | 0201 | Resistor 499k | to be picked |
+| R9, R11, R23, R24 | 4 | 680k | 0201 | Resistor 680k | to be picked |
 | R10, R12, R13 | 3 | 24.9k | 0201 | Resistor 24.9k | to be picked |
 | R14, R15, R16, R19 | 4 | 10k | 0201 | Resistor 10k | to be picked |
 | R17 | 1 | 100R | 0201 | Resistor 100R | to be picked |

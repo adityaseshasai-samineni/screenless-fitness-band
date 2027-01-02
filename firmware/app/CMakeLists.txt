@@ -32,7 +32,7 @@ project(band_fw)
 
 set(PK lib/nsx-physiokit)
 target_sources(app PRIVATE
-  src/main.c src/band.c src/afe.c src/ble.c src/store.c src/nor.c src/stream_data.c
+  src/main.c src/band.c src/afe.c src/ble.c src/ble_policy.c src/store.c src/nor.c src/stream_data.c
   lib/hr/hr.c lib/loop0/lp0_core.c lib/loop0/lp0_health.c lib/loop0/lp0_raw.c
   ${PK}/src/pk_ppg.c ${PK}/src/pk_hrv.c ${PK}/src/pk_imu.c ${PK}/src/pk_math.c ${PK}/src/pk_filter.c)
 target_sources_ifdef(CONFIG_BAND_AFE_ADPD4101 app PRIVATE drivers/adpd4101.c src/front.c)

@@ -62,7 +62,7 @@ def electronics(m, which, step, boxes, zmid):
         val = bom[ref].get("Comment") or bom[ref].get("Value") or r["Val"]; part = next((bom[ref][k] for k in ("MPN", "Manufacturer Part", "Part") if bom[ref].get(k)), "")
         what = boards.job(which, ref) if ref in boards.JOB else {"C": "Capacitor", "R": "Resistor", "TVS": "Static protection", "L": "Coil"}[kind]
         m.add(t, id=ref, name=what, spec=" ".join(dict.fromkeys(q for q in (part, val) if q)), pkg=r["Package"].split("_")[0] + ("_" + r["Package"].split("_")[1] if "_" in r["Package"] else ""), layer="parts-" + side, side=side, at=[round(x, 2), round(y, 2)])
-    print(which, len(bom), "board parts,", nm, "with KiCad 3D models, largest centre difference", round(float(off), 3), "mm"); assert len(bom) == 83
+    print(which, len(bom), "board parts,", nm, "with KiCad 3D models, largest centre difference", round(float(off), 3), "mm"); assert len(bom) == 85
 
 def artwork(which, x0, x1, y0, y1):
     """picture of both board faces from the copper in the KiCad file, seen from above in case coordinates"""
@@ -112,7 +112,7 @@ def air():
         s = P["contact_" + k]; b = s.bounding_box(); m.add([tri(s, "steel")], id="plate " + k, name=n, spec=f"316L stainless plate, {b.size.X:.1f} x {b.size.Y:.1f} mm", layer=l)
     m.add([tri(P["temp_slug"], "steel")], id="temp rod", name="Temperature rod", spec="316L stainless, 1.6 x 0.8 mm; carries skin heat to U5", layer="slug"); m.add([tri(P["cell_3x10x20"], "cell")], id="battery", name="Battery space", spec="LiPo up to 3 x 10 x 20 mm with its protection board. No cell found to buy yet", layer="battery")
     m.add([tri(P["motor"], "motor")], id="motor", name="Vibration motor", spec="LCM0720A3134F, 7 mm coin", layer="motor")
-    t, b = board(m, pcb); m.add(t, id="board", name="Circuit board", spec="28.8 x 14 x 0.8 mm, 6 layers, 83 parts", layer="board"); artwork("air", b.min.X, b.max.X, b.min.Y, b.max.Y)
+    t, b = board(m, pcb); m.add(t, id="board", name="Circuit board", spec="28.8 x 14 x 0.8 mm, 6 layers, 85 parts", layer="board"); artwork("air", b.min.X, b.max.X, b.min.Y, b.max.Y)
     import extras as X
     resin, epoxy = X.air_fills(P); m.add([tri(q, "clear") for k, q in resin.items() if k != "status"], id="clear resin", name="Clear resin windows", spec="UV resin poured into the three light openings", layer="slug"); m.add([tri(resin["status"], "clear")], id="light window", name="Status light window", spec="Clear resin, 1.2 mm", layer="shell-top")
     m.add([tri(q, "shell2") for q in epoxy.values()], id="slot epoxy", name="Epoxy in the plate slots", spec="Holds the skin plates and seals the wire slots", layer="plates-skin")
@@ -128,7 +128,7 @@ def standard():
     for k, s in S.metal.items(): m.add([tri(s, "copper" if k == "temp slug" else "steel")], id=k, name=NM.get(k, "Dock pin, " + k[5:]), spec="Copper, plated" if k == "temp slug" else "316L stainless, turned", layer="plates-skin")
     for i, s in enumerate(S.screws): m.add([tri(s, "steel")], id=f"screw {i + 1}", name="Screw", spec="M1.4 self-tapping", layer="screws")
     m.add([tri(S.battery, "cell")], id="battery", name="Battery", spec="LiPo 502030, 250 mAh, with protection board", layer="battery"); m.add([tri(S.inn["motor"], "motor")], id="motor", name="Vibration motor", spec="VC0825B002F, 8 x 2.5 mm", layer="motor")
-    t, b = board(m, pcb); m.add(t, id="board", name="Circuit board", spec="30.8 x 22 x 0.8 mm, 4 layers, 83 parts", layer="board"); artwork("standard", b.min.X, b.max.X, b.min.Y, b.max.Y)
+    t, b = board(m, pcb); m.add(t, id="board", name="Circuit board", spec="30.8 x 22 x 0.8 mm, 4 layers, 85 parts", layer="board"); artwork("standard", b.min.X, b.max.X, b.min.Y, b.max.Y)
     boxes = {}
     for r, s in list(S.parts.items()) + [("U1", S.inn["module"])]: q = s.bounding_box(); boxes[r] = (q.min.X, q.max.X, q.min.Y, q.max.Y, q.min.Z, q.max.Z)
     electronics(m, "standard", step, boxes, z.center().Z)

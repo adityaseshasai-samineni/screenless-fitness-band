@@ -107,3 +107,10 @@ The routed air.kicad_pcb is the master. gen/build_board.py regenerates the place
 - Pins and pads read again from the datasheets: nPM1300, ADPD4101, SFH7016, SFH2703, BMI270, TPS61299 pins, TMP117 pins, W25Q64JW, 19-237, DMN2300UFB4, DMN62D1LFB. Only SW2 was wrong.
 - W25Q64JWUUIQ is not in the DTR datasheet's order table (that lists UUIM) but is sold in this package: https://www.lcsc.com/product-detail/C6604692.html
 - Case fit unchanged (`band-mech/air/exports/clearance.txt`): it still depends on a 3.0 x 10 x 20 mm cell, and with every tolerance against it the skin side is 0.23 mm too tight. No battery is confirmed.
+
+## ECG resistors and infrared LED pins, 2 Jan 2027
+- R9, R11: 499 k -> 680 k, same 0201 pads (fault current 8.2 uA at 5.5 V, was 11.1).
+- New R23 (127.95, 93.55, skin side) and R24 (126.35, 99.5, battery side), 680 k 0201: LED3A and LED4A to GND, so an unlit infrared LED cannot lift the ADPD4101 pin above 3.6 V. Same reasons as the standard board (its DESIGN.md, note at the top). About 11 uA from the battery while the boost is on.
+- Only added copper: 14 short tracks, no via. No older part, pad, track or via moved. Parts 85 (39 battery side, 46 skin side).
+- ERC 0; DRC 0 violations, 0 unconnected, 0 parity issues; every net one cluster; coupling unchanged (1.2 / 9.0 mm); case fit numbers unchanged.
+- Scripts: `band-hw/work_audit/`. Backup: `band-hw/kicad-air/work/bak/pre_ecg_led_2027-01-02/`.

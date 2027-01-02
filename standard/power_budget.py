@@ -137,24 +137,29 @@ LEAK_UA  = 0.3      # [EST] TVS/ESD diode leakage, pad leakage, pull-ups (I2C id
 USABLE_FRAC = 0.90  # [EST] age/temperature/PCM-cutoff (3.0 V +-0.1 [DS p.7]) derate
 
 # ---------------------------------------------------------------- scenarios
+# Radio, as the firmware does it (firmware/app/src/ble_policy.h, 2 Jan 2027). Connected and idle: 180-210 ms with
+# peripheral latency 4, so one event every 0.9-1.05 s (1.05 used). Not connected: advertising every 1.0225 s (30-60 ms
+# for the first 30 s after boot / disconnect, neglected here). The standard Heart Rate notifications keep the idle link;
+# downloads (inside sync_s) and loop0's live stream use 15-30 ms, and a live stream left on is NOT in these days:
+# at 30 ms it costs about 110 uA more at the battery (band-hw/sim/POWER_PROFILER.md).
 SCEN = {
  "light": dict(
     desc="spot HR by day (10 % duty), continuous green at night, no workout",
     sleep_h=8.0, workout_h=0.0,
     awake_green=0.10, sleep_green=1.0, sleep_red_ir=0.0,
-    ble_ci_s=2.0, adv_frac=0.05, adv_int_s=2.0, sync_s=30,
+    ble_ci_s=1.05, adv_frac=0.05, adv_int_s=1.0225, sync_s=30,
     ecg_n=0, buzz_n=10, buzz_s=0.5, rgb_n=20, flash_kB=20),
  "typical": dict(
     desc="25 Hz green 24 h, red/IR 10 % of night, 45 min workout @100 Hz",
     sleep_h=8.0, workout_h=0.75,
     awake_green=1.0, sleep_green=1.0, sleep_red_ir=0.10,
-    ble_ci_s=1.0, adv_frac=0.05, adv_int_s=2.0, sync_s=60,
+    ble_ci_s=1.05, adv_frac=0.05, adv_int_s=1.0225, sync_s=60,
     ecg_n=2, buzz_n=30, buzz_s=0.5, rgb_n=60, flash_kB=150),
  "heavy": dict(
-    desc="2 h workout/day @100 Hz, red/IR 25 % of night, live HR stream (0.5 s CI), 6 ECG",
+    desc="2 h workout/day @100 Hz, red/IR 25 % of night, live HR (standard profile), 6 ECG",
     sleep_h=8.0, workout_h=2.0,
     awake_green=1.0, sleep_green=1.0, sleep_red_ir=0.25,
-    ble_ci_s=0.5, adv_frac=0.10, adv_int_s=1.0, sync_s=180,
+    ble_ci_s=1.05, adv_frac=0.10, adv_int_s=1.0225, sync_s=180,
     ecg_n=6, buzz_n=100, buzz_s=0.6, rgb_n=200, flash_kB=1500),
 }
 
@@ -215,6 +220,9 @@ def day_budget(s, ctr_scale=1.0):
     buck_in = i18 * V18 / (VBAT * eta) + NPM_EXTRA_UA
     # boost
     boost_in = adpd_led * VLED / (VBAT * ETA_BOOST) + BOOST_IQ_UA * (1 if adpd_led > 0 else 0)
+    # R29/R30 (680 k, IR cathodes to GND, added 2 Jan 2027): about 3.4 V across each while the boost is on
+    boost_on = (awake_h * s['awake_green'] + sleep_h * max(s['sleep_green'], s['sleep_red_ir']) + wk_h) / H
+    ir_bleed = 2 * 3.4 / 0.68 * boost_on * VLED / (VBAT * ETA_BOOST)    # uA at the battery [EST]
     # direct VSYS loads
     motor = MOTOR_mA * 1000 * s['buzz_n'] * s['buzz_s'] / 86400.0
     rgb = RGB_mA * 1000 * 1.5 * 0.1 * s['rgb_n'] / 86400.0              # avg 1.5 colours on, 100 ms [EST]
@@ -226,6 +234,7 @@ def day_budget(s, ctr_scale=1.0):
         "nRF PPG/IMU/ECG CPU+I2C":   (ppg_cpu + nrf(6.5e3*0.3e-3)*(1/10+1/60+1/60)) * V18 / (VBAT * eta),
         "ADPD4101 AFE (1.8 V)":      adpd_vdd * V18 / (VBAT * eta),
         "LED via TPS61299":          boost_in,
+        "IR pin resistors R29/R30":  ir_bleed,
         "BMI270":                    imu * V18 / (VBAT * eta),
         "TMP117":                    tmp * V18 / (VBAT * eta),
         "Flash W25Q128JW (gated)":   flash * V18 / (VBAT * eta),

@@ -25,7 +25,7 @@ Every component in one list, with the files for each maker: [make_it_real.md](ma
 | TMP117AIDRVR, skin temperature | 1 | LionCircuits, about Rs 239 (22 Dec) |
 | TPS61299DRLR, LED supply | 1 | LionCircuits, 5 in stock, about Rs 515 (22 Dec) |
 
-## 2. Parts the factory solders (83 per board)
+## 2. Parts the factory solders (85 per board)
 | Part | Per board | Marked | Factory code |
 |---|---|---|---|
 | CL05A105KA5NQNC | 9 | C1, C2, C8, C9, C16, C17, C18, C22, C23 | C52923 |
@@ -41,7 +41,7 @@ Every component in one list, with the files for each maker: [make_it_real.md](ma
 | 0402WGF2201TCE | 4 | R3, R4, R7, R8 | C25879 |
 | 0402WGF2262TCE | 1 | R10 | C26960 |
 | 0402WGF1003TCE | 6 | R11, R12, R13, R23, R26, R28 | C25741 |
-| 0402WGF4993TCE | 2 | R14, R16 | C25793 |
+| 0402WGF6803TCE | 4 | R14, R16, R29, R30 | C4131 |
 | 0402WGF2492TCE | 3 | R15, R17, R18 | C25874 |
 | 0402WGF1002TCE | 4 | R21, R25, R19, R20 | C25744 |
 | 0402WGF1000TCE | 1 | R22 | C25076 |
@@ -99,7 +99,7 @@ P75 spring pins with round tip and softest spring x 3 (buy 10), 6 x 6 x 7 mm pus
 ## 1. Chips the factory does not have
 ADPD4101BCBZR7, TMP117AIDRVR and TPS61299DRLR as above, and the **ISP2454-LX-JT** radio module (about EUR 7-9, no Indian seller checked).
 
-## 2. Parts the factory solders (83 per board)
+## 2. Parts the factory solders (85 per board)
 | Part | Per board | Marked | Factory code |
 |---|---|---|---|
 | 1uF 16V | 1 | C1 | to be picked |
@@ -140,7 +140,7 @@ ADPD4101BCBZR7, TMP117AIDRVR and TPS61299DRLR as above, and the **ISP2454-LX-JT*
 | 100k | 4 | R22, R8, R20, R18 | to be picked |
 | 2.2k | 4 | R3, R4, R5, R6 | to be picked |
 | 22.6k 1% (4.0V) | 1 | R7 | C423658 |
-| 499k | 2 | R9, R11 | to be picked |
+| 680k 1% | 4 | R9, R11, R23, R24 | to be picked |
 | TPD1E10B06DPYR (VBUS ESD) | 1 | TVS1 | C48260 |
 | TPD1E05U06DPYR | 3 | TVS2, TVS3, TVS4 | C436349 |
 | TPD1E10B06DPYR (reset ESD) | 1 | TVS5 | C48260 |

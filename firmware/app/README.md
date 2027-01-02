@@ -65,6 +65,15 @@ sudo systemctl start bluetooth
   RAW_INFO has `recording`. Flag WORN means "an accepted heart rate". Raw pages have magic `SRW2`.
 * No SpO2 is computed or shown. COLOR gives raw counts.
 
+## Bluetooth power (`src/ble_policy.h`, values and reasons there)
+* Advertising: 30-60 ms for 30 s after boot, a disconnect, or the dock being plugged or unplugged (the band has no
+  button), then every 1022.5 ms until a phone connects.
+* Connected and idle (from 10 s after connecting): 180-210 ms, peripheral latency 4, timeout 6 s.
+* While a log or raw download, any loop0 live stream or an ECG is active, and 5 s after: 15-30 ms, latency 0.
+  A phone app that leaves a stream on keeps the fast link and drains the battery. The standard Heart Rate
+  notifications stay on the idle link.
+* The phone decides: it may refuse or change these. Host-tested only; not checked against any phone.
+
 ## Results
 
 **HR algorithm** (unchanged): C vs causal Python, 357/357 and 152/152 windows within 1 bpm (100 %).
@@ -133,7 +142,7 @@ what it left, so a part that does not answer cannot block it. A missing part set
 | BMI270 | Bosch configuration file from the Zephyr tree (Apache-2.0, 328 bytes), 100 Hz low power, +-8 g, FIFO; mean of each tick. Axes `axis-order = <2 1 (-3)>`: **bench check: flat, skin side down, z = +1 g** |
 | TMP117 | one-shot, 8 averages, every 10 s; a value older than 25 s, or after an error, is no value (0 in the log) |
 | flash | W25Q128JW on QSPI: 2 MB minute log + 14 MB raw log, deep power-down when idle, started after LOADSW2 closes. Not retried if that fails |
-| motor | <= 400 ms; waits for the LEDs to be off and no flash erase; duty limited to 3.6 V equivalent; off on a PMIC fault; its own timer switches it off. A buzz asked for during an ECG is dropped after 2.5 s |
+| motor | <= 400 ms; waits for the LEDs to be off and no flash erase; PWM duty at most 60 % (version B 50 %) and 3.6 V equivalent, soft start over 60 ms; at most 50 % below 3.65 V on the battery, no buzz (alarm included) below 3.5 V; off on a PMIC fault; its own timer switches it off. A buzz asked for during an ECG is dropped after 2.5 s |
 
 **Start-up:** BOOST_EN and motor low, PMIC (interrupt, charger, LOADSW2), flash driver, then the ADPD: LOADSW1,
 5 ms, initialise, boost. **Shut-down:** boost and motor low, LEDs off, LOADSW2 and 1 off, ship mode (refused on the

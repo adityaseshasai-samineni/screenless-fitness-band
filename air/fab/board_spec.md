@@ -14,7 +14,7 @@ For a factory quote. On hold: no battery has been found that fits this band.
 | Vias | 223 through vias, all 0.15 mm drill with 0.25 mm pads |
 | **Via-in-pad** | **Yes, under U1, U2 and U3. Vias epoxy-filled and capped (plated over)** |
 | Impedance control | none |
-| Assembly | both sides: 38 parts on top (battery side), 45 on the bottom (skin side), 83 in total |
+| Assembly | both sides: 39 parts on top (battery side), 46 on the bottom (skin side), 85 in total |
 
 Files: `air_gerber_jlc.zip` (board), `air_bom_jlc.csv` (parts), `air_cpl_jlc.csv` (positions, JLCPCB format), `air_pos_all.csv` (positions, plain), `air.step` (3D).
 

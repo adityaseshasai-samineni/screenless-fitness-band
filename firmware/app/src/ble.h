@@ -8,4 +8,5 @@ void ble_send(lp0_dev_t *d, const uint8_t *frame, size_t n);
 bool ble_room(lp0_dev_t *d);
 void ble_hr(uint16_t bpm);
 void ble_battery(uint8_t pct);
+void ble_wake(void); /* advertise fast again for a while (no effect when connected) */
 #endif

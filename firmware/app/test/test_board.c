@@ -12,6 +12,7 @@ static uint32_t now; /* ms */
 static bool boost, motor_on;
 static int motor_duty;
 #define DUTY(x) ((x) < HAPTIC_MAX_DUTY ? (x) : HAPTIC_MAX_DUTY)
+#define START(d) ((d) * HAPTIC_RAMP_START_PCT / 100)
 static int unsafe;      /* BOOST_EN raised, or seen high at a check, while VBUS was there and announced */
 static int rises;
 
@@ -475,9 +476,13 @@ static void test_haptic(void)
     CHECK(haptic_request(&b.haptic, now, 0) != 0, "busy");
     haptic_quiet_ack(&b.haptic);
     step(31);
-    CHECK(motor_on && motor_duty == DUTY(92), "on, duty %d for 3.9 V", motor_duty);
+    CHECK(motor_on && motor_duty == START(DUTY(92)), "soft start, duty %d", motor_duty);
+    step(31);
+    CHECK(motor_duty > START(DUTY(92)) && motor_duty < DUTY(92), "ramping, duty %d", motor_duty);
+    step(31);
+    CHECK(motor_duty == DUTY(92), "on, duty %d for 3.9 V", motor_duty);
     CHECK(!haptic_erase_begin(&b.haptic), "no erase while it runs");
-    step(217);
+    step(155);
     CHECK(!motor_on && haptic_wants_quiet(&b.haptic), "200 ms, then settle");
     step(155);
     CHECK(!haptic_wants_quiet(&b.haptic), "idle");
@@ -512,9 +517,41 @@ static void test_haptic(void)
     step(100);
     haptic_request(&b.haptic, now, 0);
     haptic_quiet_ack(&b.haptic);
-    step(31);
+    step(93);
     CHECK(motor_duty == DUTY(72), "5 V on the dock: duty %d", motor_duty);
     step(500);
+    npm_plug(false);
+}
+
+/* one buzz at a given cell voltage: the duty it reaches, 0 = no buzz */
+static int buzz_at(double vbat)
+{
+    pm.vbat = vbat;
+    step(BOARD_BATT_MS + 200); /* a new measurement */
+    haptic_request(&b.haptic, now, 0);
+    haptic_quiet_ack(&b.haptic);
+    step(93);
+    int d = motor_duty;
+    step(600);
+    return d;
+}
+
+static void test_haptic_battery(void)
+{
+    deliver = true;
+    line_was = false;
+    fresh();
+    step(500);
+    CHECK(HAPTIC_MAX_DUTY <= 60, "default cap");
+    int full = DUTY(100 * HAPTIC_MOTOR_MV / 3800), low = DUTY(HAPTIC_LOW_DUTY), d;
+    d = buzz_at(3.8);
+    CHECK(d == full, "good cell: %d", d);
+    d = buzz_at((HAPTIC_LOW_MV - 30) / 1000.0);
+    CHECK(d == low, "low cell: %d", d);
+    d = buzz_at((HAPTIC_LOCKOUT_MV - 30) / 1000.0);
+    CHECK(d == 0 && !haptic_wants_quiet(&b.haptic), "too low: no buzz, %d", d);
+    d = buzz_at(3.8);
+    CHECK(d == full, "and again once charged: %d", d);
 }
 
 static void test_ship(void)
@@ -543,6 +580,7 @@ int main(void)
     test_every_step();
     test_missing();
     test_haptic();
+    test_haptic_battery();
     test_ship();
     printf("%d checks, %d failed\n", all, bad);
     return bad != 0;

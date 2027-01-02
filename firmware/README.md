@@ -21,7 +21,7 @@ west build -p always -b band_a app -d build/arm_a -- -DBOARD_ROOT=$PWD/app
 west build -p always -b band_air/nrf54l15/cpuapp app -d build/arm_b -- -DBOARD_ROOT=$PWD/boards-air
 ```
 
-Tests: `sh app/test/run_all.sh`. The two `board` tests need the `zephyr` folder next to `app`.
+Tests: `sh app/test/run_all.sh`. The two `board` tests need the `zephyr` folder next to `app`, or `ZEPHYR_BASE` set to a Zephyr tree.
 
 ## Other people's work
 - `app/lib/loop0`, `sdk/python` and parts of the drivers, app and tests: [loop0](https://github.com/Het-Bhavsar/loop0), © 2026 Het Bhavsar, Apache-2.0, changed by us ([list](app/lib/loop0/NOTICE.md))

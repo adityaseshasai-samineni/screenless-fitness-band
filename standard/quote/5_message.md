@@ -8,7 +8,7 @@ Please quote this prototype. **This is a quote request only; please do not start
 
 Files: Gerbers and drill files, parts list, part positions, board specification, two pictures.
 
-- 5 bare boards, 2 of them fully assembled on both sides (83 parts each)
+- 5 bare boards, 2 of them fully assembled on both sides (85 parts each)
 - 4 layers, 0.8 mm, ENIG, 30.8 x 22 mm
 - Vias in pads, epoxy-filled and capped
 - Finest part: ADPD4101, WLCSP, 0.4 mm pitch

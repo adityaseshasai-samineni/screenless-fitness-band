@@ -195,6 +195,8 @@ int main(void)
         dev.unix_s = t0 + now / 1000;
         safety.fault = m.fault; /* no ECG on a failed front end */
         lp0_safety_tick(&safety, now, m.charging);
+        if (m.charging != charging_was) /* put on or taken off the dock: be quick to find (the band has no button) */
+            ble_wake();
         bool ecg_live = lp0_ecg_tick(&dev); /* switches the ECG off when it must end */
         lp0_alarm_tick(&dev);
         bool stuck = lp0_charge_stuck(&charge, now, m.charging, (uint8_t)hw_battery_pct());

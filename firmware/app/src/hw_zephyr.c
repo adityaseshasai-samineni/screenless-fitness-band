@@ -95,15 +95,18 @@ static void motor_drive(int duty_pct)
 {
 #if DT_NODE_HAS_PROP(ZU, pwms)
     pwm_set_pulse_dt(&motor_pwm, (uint32_t)((uint64_t)motor_pwm.period * (unsigned)duty_pct / 100u));
-#elif DT_NODE_HAS_PROP(ZU, motor_gpios) /* no duty: on only where the supply is within the motor's rating */
+#elif DT_NODE_HAS_PROP(ZU, motor_gpios) /* no duty, so never above HAPTIC_MAX_DUTY: both boards use PWM, only the
+                                        * simulator lands here and its motor stays off under the default cap */
     gpio_pin_set_dt(&motor_gpio, duty_pct >= 90);
 #else
     ARG_UNUSED(duty_pct);
 #endif
 }
+static bool motor_running; /* the soft start calls motor() several times: the guard runs from the first */
 static void motor_off(struct k_timer *t)
 {
     ARG_UNUSED(t);
+    motor_running = false;
     motor_drive(0);
 }
 static K_TIMER_DEFINE(motor_guard, motor_off, NULL); /* off even if the board thread has stopped */
@@ -111,10 +114,11 @@ static void motor(void *c, int duty_pct)
 {
     ARG_UNUSED(c);
     motor_drive(duty_pct);
-    if (duty_pct)
-        k_timer_start(&motor_guard, K_MSEC(HAPTIC_MAX_MS + 50), K_NO_WAIT);
-    else
+    if (!duty_pct)
         k_timer_stop(&motor_guard);
+    else if (!motor_running)
+        k_timer_start(&motor_guard, K_MSEC(HAPTIC_MAX_MS + 50), K_NO_WAIT);
+    motor_running = duty_pct != 0;
 }
 
 /* VBUS: the interrupt path goes to the pin without I2C, threads or mutexes */

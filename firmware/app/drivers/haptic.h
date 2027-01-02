@@ -10,8 +10,14 @@
 #define HAPTIC_SETTLE_MS 100 /* the optics stay off this long after it */
 #define HAPTIC_WAIT_MS 2500  /* the longest wait for the optics and the flash; then the buzz is dropped */
 #ifndef HAPTIC_MAX_DUTY
-#define HAPTIC_MAX_DUTY 100  /* percent; version B sets 50: its small cell must not see the full motor current */
+#define HAPTIC_MAX_DUTY 60   /* percent, PWM; a cold or old cell must not see motor + radio at full current
+                              * (band-hw/sim/SIM_REPORT.md 5b). Version B sets 50 */
 #endif
+#define HAPTIC_RAMP_MS 60         /* soft start: from HAPTIC_RAMP_START_PCT of the duty up to all of it */
+#define HAPTIC_RAMP_START_PCT 50
+#define HAPTIC_LOW_MV 3650        /* below this battery voltage: at most HAPTIC_LOW_DUTY */
+#define HAPTIC_LOW_DUTY 50
+#define HAPTIC_LOCKOUT_MV 3500    /* below this: no buzz at all */
 #define HAPTIC_MOTOR_MV 3600 /* above this supply the duty is reduced (band-hw/DESIGN.md, ERM) */
 
 typedef enum { HAPTIC_IDLE, HAPTIC_WAIT, HAPTIC_ON, HAPTIC_SETTLE } haptic_state_t;
@@ -22,6 +28,7 @@ typedef struct {
     bool quiet;        /* the front end has confirmed: LEDs off */
     int erasing;
     uint16_t ms;
+    uint8_t duty, out; /* percent: the target of this buzz, and what the motor gets now */
     uint32_t since;
 } haptic_t;
 

@@ -17,7 +17,7 @@ def pads(which):
     return out
 for w in ("air", "standard"):
     pos, bom = boards.load(boards.BOARDS[w]); J = json.load(open(os.path.join(ROOT, "docs", "models", w + ".json"))); web = {p["id"]: p for p in J["parts"] if p.get("side")}; ren = {r for r, *_ in render.electronics(w)}
-    ok(set(web) == ren == set(bom) and len(bom) == 83, f"{w}: the {len(bom)} parts of the factory list are all in the web model and in the pictures")
+    ok(set(web) == ren == set(bom) and len(bom) == 85, f"{w}: the {len(bom)} parts of the factory list are all in the web model and in the pictures")
     far = max(math.hypot((p["lo"][0] + p["hi"][0]) / 2 - (float(pos[r]["PosX"]) - 130), (p["lo"][1] + p["hi"][1]) / 2 - (float(pos[r]["PosY"]) + 100)) for r, p in web.items()); ok(far < .7, f"{w}: every part sits at its factory position (largest body-centre offset {far:.2f} mm)")
     side = [r for r in web if (web[r]["side"] == "skin") != (pos[r]["Side"] == "bottom")]; ok(not side, f"{w}: every part is on the right face {side}")
 p = pads("standard"); net = {"dock +5V": ("J1.1", "VBUS"), "dock GND": ("J1.2", "GND"), "dock RESET": ("J4.1", "RST")}

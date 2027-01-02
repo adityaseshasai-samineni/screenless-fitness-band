@@ -27,6 +27,22 @@ void haptic_quiet_ack(haptic_t *h)
         h->quiet = true;
 }
 
+static int ramp(const haptic_t *h, uint32_t now)
+{
+    uint32_t t = now - h->since;
+    int a = h->duty * HAPTIC_RAMP_START_PCT / 100;
+    return t >= HAPTIC_RAMP_MS ? h->duty : a + (int)((h->duty - a) * t / HAPTIC_RAMP_MS);
+}
+
+static void drive(haptic_t *h, uint32_t now)
+{
+    int d = ramp(h, now);
+    if (d != h->out) {
+        h->out = (uint8_t)d;
+        h->motor(h->ctx, d);
+    }
+}
+
 static void stop(haptic_t *h, uint32_t now)
 {
     h->motor(h->ctx, 0);
@@ -38,18 +54,26 @@ void haptic_tick(haptic_t *h, uint32_t now, bool allowed, int supply_mv)
 {
     switch (h->state) {
     case HAPTIC_WAIT:
-        if (!allowed || now - h->since > HAPTIC_WAIT_MS) {
+        if (!allowed || now - h->since > HAPTIC_WAIT_MS || supply_mv < HAPTIC_LOCKOUT_MV) {
             h->state = HAPTIC_IDLE;
         } else if (h->quiet && !h->erasing) {
             h->state = HAPTIC_ON;
             h->since = now;
             int duty = supply_mv > HAPTIC_MOTOR_MV ? 100 * HAPTIC_MOTOR_MV / supply_mv : 100;
-            h->motor(h->ctx, duty > HAPTIC_MAX_DUTY ? HAPTIC_MAX_DUTY : duty);
+            if (duty > HAPTIC_MAX_DUTY)
+                duty = HAPTIC_MAX_DUTY;
+            if (supply_mv < HAPTIC_LOW_MV && duty > HAPTIC_LOW_DUTY)
+                duty = HAPTIC_LOW_DUTY;
+            h->duty = (uint8_t)duty;
+            h->out = 0;
+            drive(h, now);
         }
         break;
     case HAPTIC_ON:
         if (!allowed || now - h->since >= h->ms)
             stop(h, now);
+        else
+            drive(h, now);
         break;
     case HAPTIC_SETTLE:
         if (now - h->since >= HAPTIC_SETTLE_MS)
